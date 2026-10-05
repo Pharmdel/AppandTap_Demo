@@ -3,8 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Support\DemoData;
+use App\Support\Pgd;
 use App\Support\Portal;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PharmacyPortalController extends Controller
@@ -183,6 +186,128 @@ class PharmacyPortalController extends Controller
     public function dispensedConsultations(): View
     {
         return $this->page('dispensed-consultations', 'dispensed-consultations', 'Dispensed Consultations');
+    }
+
+    public function pgdClinicians(): View
+    {
+        return $this->page('pgd-clinician', 'pgd-clinician', 'Clinician');
+    }
+
+    public function groupOwnerPgds(): View
+    {
+        return $this->page('groupowner-pgd', 'groupowner-pgd', 'PGDs');
+    }
+
+    /**
+     * PgdConsultationController@index: opened from the patient's "Start new
+     * consultation" once the clinician's PIN checks out. Upstream a missing
+     * patient, clinician or PGD sends you back with an error. A Pharmacy runs
+     * it for its own patients; the demo's Group Owner for any of its
+     * pharmacies' patients. The clinician has to work at that pharmacy and
+     * hold the PGD.
+     */
+    public function pgdConsultation(Request $request): View|RedirectResponse
+    {
+        $patient = collect(DemoData::staffPatients())->firstWhere('id', $request->integer('patient_id'));
+        $clinician = Pgd::clinician($request->integer('clinician'));
+        $product = Pgd::product($request->integer('pgd_id'));
+
+        if ($patient === null || $clinician === null || $product === null
+            || (! Portal::isGroupOwner() && $patient['pharmacy_id'] !== Portal::pharmacy()['id'])
+            || ! array_key_exists($clinician['id'], Pgd::pharmacyClinicians($patient['pharmacy_id']))
+            || ! in_array($product['id'], $clinician['pgds'], true)) {
+            return redirect()->route('pharmacy-portal.patients');
+        }
+
+        return $this->page('pgd-consultation', 'pgd-consultation', 'PGD Consultation', [
+            'patient' => $patient,
+            'clinician' => $clinician,
+            'product' => $product,
+            'patientUrl' => $this->consultationTabUrl($patient),
+        ]);
+    }
+
+    /**
+     * The patient's Consultation tab: patient.show for a Pharmacy, or inside
+     * pharmacy.show (?pharmacy=) for a Group Owner.
+     */
+    private function consultationTabUrl(array $patient, array $extra = []): string
+    {
+        return route('pharmacy-portal.patient-detail', array_filter([
+            'id' => $patient['id'],
+            'pharmacy' => Portal::isGroupOwner() ? $patient['pharmacy_id'] : null,
+            'type' => 'consultation',
+        ]) + $extra);
+    }
+
+    /**
+     * saveVitals: record the finished screening (kept in the session).
+     */
+    public function pgdConsultationStore(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'patient_id' => ['required', 'integer'],
+            'clinician' => ['required', 'integer'],
+            'pgd_id' => ['required', 'integer'],
+            'result' => ['required', 'integer', 'in:1,2,3'],
+            'answers' => ['required', 'array'],
+            'answers.*.question' => ['required', 'string', 'max:2000'],
+            'answers.*.answer' => ['required', 'string', 'max:200'],
+            'tags' => ['nullable', 'array'],
+            'tags.*' => ['nullable', 'array'],
+            'tags.*.*' => ['string', 'max:200'],
+            'vitals' => ['nullable', 'array'],
+            'vitals.*' => ['nullable', 'string', 'max:50'],
+            'clinician_decision' => ['nullable', 'string', 'max:5000'],
+            'safty_netting_advice' => ['nullable', 'string', 'max:5000'],
+            'note' => ['nullable', 'string', 'max:5000'],
+        ]);
+
+        $patient = collect(DemoData::staffPatients())->firstWhere('id', $data['patient_id']);
+        abort_if($patient === null || Pgd::clinician($data['clinician']) === null || Pgd::product($data['pgd_id']) === null, 404);
+
+        $record = Pgd::store($patient, $data['clinician'], $data['pgd_id'], array_column($data['answers'], 'answer'), (int) $data['result'], [
+            'questionnaire' => array_map(fn (array $qa) => ['question' => $qa['question'], 'answer' => $qa['answer']], $data['answers']),
+            'tags' => array_merge(Pgd::patientTags($patient['id']), $data['tags'] ?? []),
+            'vitals' => array_filter($data['vitals'] ?? []),
+            'clinician_decision' => $data['clinician_decision'] ?? '',
+            'safty_netting_advice' => $data['safty_netting_advice'] ?? '',
+            'note' => $data['note'] ?? '',
+        ]);
+
+        return response()->json([
+            'id' => $record['id'],
+            'summary_url' => $this->consultationTabUrl($patient, ['last_consultation_id' => $record['id'], 'page' => 1]),
+        ]);
+    }
+
+    /**
+     * savePrescription: the vaccine and/or medicines supplied under a passed PGD.
+     */
+    public function pgdConsultationRequest(Request $request, int $id): JsonResponse
+    {
+        $consultation = Pgd::find($id);
+        abort_if($consultation === null || $consultation['status'] !== 'Passed', 404);
+
+        $data = $request->validate([
+            'vaccine' => ['nullable', 'array'],
+            'vaccine.*' => ['nullable', 'string', 'max:200'],
+            'prescription' => ['nullable', 'array'],
+            'prescription.*.medicine_name' => ['required', 'string', 'max:200'],
+            'prescription.*.dosage' => ['required', 'string', 'max:200'],
+            'prescription.*.quantity' => ['required', 'integer', 'min:1'],
+            'prescription.*.prescriptionBatchNumber' => ['nullable', 'string', 'max:100'],
+            'prescription.*.prescriptionExpiryDate' => ['nullable', 'string', 'max:20'],
+        ]);
+
+        $vaccine = array_filter($data['vaccine'] ?? []) ?: null;
+        Pgd::storeRequest($id, $vaccine, $data['prescription'] ?? []);
+
+        $patient = collect(DemoData::staffPatients())->firstWhere('id', $consultation['patient_id']);
+
+        return response()->json([
+            'summary_url' => $this->consultationTabUrl($patient, ['last_consultation_id' => $id, 'page' => 1]),
+        ]);
     }
 
     private function page(string $view, string $activeTab, string $title, array $data = []): View

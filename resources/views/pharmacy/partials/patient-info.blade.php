@@ -31,6 +31,12 @@
     // The group runs the IP clinic, so both roles get the Consultation tab.
     $tabs[] = ['label' => 'Consultation', 'type' => 'consultation', 'visible' => true];
     $consultations = collect($demo['staff_ip_consultations'])->where('patient_id', $patient['id']);
+    // The group also has allow_pgd: PGD consultations sit in the same list, newest first.
+    $pgdConsultations = collect(\App\Support\Pgd::forPatient($patient['id']));
+    $consultationRows = $consultations->map(fn (array $c) => ['kind' => 'IP', 'c' => $c, 'at' => \Illuminate\Support\Carbon::createFromFormat('d/m/Y h:i A', $c['request_date'])])
+        ->merge($pgdConsultations->map(fn (array $c) => ['kind' => 'PGD', 'c' => $c, 'at' => \Illuminate\Support\Carbon::createFromFormat('d/m/Y H:i', $c['created_at'])]))
+        ->sortByDesc(fn (array $row) => $row['at']->timestamp)
+        ->values();
 
     $orders = collect($demo['staff_orders'])->where('patient_id', $patient['id'])->values()->all();
     // staff_calendar_appointments is the fuller set (it also has the
@@ -336,7 +342,15 @@
             <div class="col-span-12 xl:col-span-8 2xl:col-span-9">
                 <div class="h-full">
                     <div class="flex items-center justify-between mb-4">
-                        <div></div>
+                        <div>
+                            {{-- The group has allow_pgd, so a PGD consultation can be started for the patient.
+                                 Upstream only a Pharmacy login gets this button; the demo's Group Owner
+                                 gets it too (inside pharmacy.show), running it for the patient's pharmacy. --}}
+                            <a href="#" data-tw-toggle="modal" data-tw-target="#startNewConsultation"
+                                class="transition duration-200 border shadow-sm inline-flex items-center justify-center py-2 px-3 rounded-md font-medium cursor-pointer bg-gradient-to-t from-[#002B56] to-[#0070D5] text-white"><svg
+                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-plus stroke-1.5 mr-2 h-4 w-4"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Start new consultation</a>
+                        </div>
                         <div class="w-full sm:ml-auto sm:mt-0 sm:w-auto md:ml-0 flex justify-end">
                             <div class="relative w-56 items-center text-slate-500">
                                 <input type="search" placeholder="Search..." autocomplete="off" data-list-search="[data-consultation-row]"
@@ -352,7 +366,7 @@
                     </div>
                     <div class="grid grid-cols-12 gap-6">
                         <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
-                            @if ($consultations->isNotEmpty())
+                            @if ($consultationRows->isNotEmpty())
                                 <div>
                                     <div class="flex">
                                         <div class="w-[10%] {{ $head }}">Date</div>
@@ -364,7 +378,26 @@
                                     </div>
                                 </div>
                                 <div>
-                                    @foreach ($consultations as $c)
+                                    @foreach ($consultationRows as $row)
+                                        @php $c = $row['c']; @endphp
+                                        @if ($row['kind'] === 'PGD')
+                                            <div class="flex transition duration-200 ease-in-out transform cursor-pointer border-b border-slate-200/60 hover:scale-[1.02] hover:relative hover:z-20 hover:shadow-md hover:border hover:rounded bg-white text-slate-800" data-consultation-row data-consultation-kind="PGD" data-pgd-consultation="{{ $c['id'] }}">
+                                                <div class="w-[10%] px-5 py-3 flex items-center"><div><span class="block text-left mt-1">{{ $c['created_at'] }}</span></div></div>
+                                                <div class="w-[25%] px-5 py-3 flex items-center"><div class="font-medium text-slate-700">{{ \App\Support\Pgd::label($c['product']) }} <span class="text-[var(--theme-color)]">(PGD)</span> <br></div></div>
+                                                <div class="w-[15%] px-5 py-3 flex items-center"><div class="flex items-center"><span class="{{ $badge($c['status']) }}">{{ $c['status'] }}</span></div></div>
+                                                <div class="w-[10%] px-5 py-3 flex items-center"><div class="font-medium text-slate-700">{{ $c['payment_status'] }}</div></div>
+                                                <div class="w-[25%] px-5 py-3 flex items-center"><div class="font-medium text-slate-700">{{ ($c['prescription'] || $c['vaccine']) ? $c['pharmacy']['name'] : '--' }}</div></div>
+                                                {{-- Upstream's three buttons spill into the Pharmacy column below ~1900px; they wrap here instead. --}}
+                                                <div class="w-[20%] px-5 py-3 flex flex-wrap items-center justify-end gap-2">
+                                                    @if ($c['status'] === 'Passed')
+                                                        <a class="{{ $action }}" data-popup-open="pgd-summary-{{ $c['id'] }}">Summary</a>
+                                                        <a class="{{ $action }}" data-popup-open="pgd-gp-letter-{{ $c['id'] }}">GP Letter</a>
+                                                    @endif
+                                                    <a class="{{ $action }}" data-popup-open="pgd-advice-{{ $c['id'] }}">Advice</a>
+                                                </div>
+                                            </div>
+                                            @continue
+                                        @endif
                                         <div class="flex transition duration-200 ease-in-out transform cursor-pointer border-b border-slate-200/60 hover:scale-[1.02] hover:relative hover:z-20 hover:shadow-md hover:border hover:rounded bg-white text-slate-800" data-consultation-row data-consultation-kind="IP" data-ip-consultation="{{ $c['id'] }}">
                                             <div class="w-[10%] px-5 py-3 flex items-center"><div><span class="block text-left mt-1">{{ $c['request_date'] }}</span></div></div>
                                             <div class="w-[25%] px-5 py-3 flex items-center"><div class="font-medium text-slate-700">{{ $c['service'] }} <span>(IP)</span> <br></div></div>
@@ -385,7 +418,7 @@
                                         </div>
                                     @endforeach
                                 </div>
-                                @include('pharmacy.partials.pagination-footer', ['count' => $consultations->count()])
+                                @include('pharmacy.partials.pagination-footer', ['count' => $consultationRows->count()])
                             @else
                                 <div>
                                     <div class="p-6 transition duration-200 ease-in-out transform cursor-pointer border-b border-slate-200/60 hover:scale-[1.02] hover:relative hover:z-20 hover:shadow-md hover:border hover:rounded bg-white text-slate-800">
@@ -404,6 +437,43 @@
                 @endif
             @endforeach
             @include('pharmacy.partials.dashboard.ip-consultation-modals')
+            @foreach ($pgdConsultations as $c)
+                {{-- managePgdAction: the patient's own pharmacy (the only one either role sees here). --}}
+                @include('pharmacy.partials.pgd.summary', ['c' => $c, 'canManage' => $c['pharmacy_id'] === $patient['pharmacy_id']])
+                @include('pharmacy.partials.pgd.advice', ['c' => $c])
+                @if ($c['status'] === 'Passed')
+                    @include('pharmacy.partials.pgd.gp-letter', ['c' => $c])
+                @endif
+            @endforeach
+            @include('pharmacy.partials.pgd.start-consultation')
+            @include('pharmacy.partials.pgd.supply-popups')
+            @include('pharmacy.partials.pgd.loader', ['id' => 'pgdLoader'])
+            @push('scripts')
+            <script>
+                // From the summary, a vaccine is saved on its own (savePrescription with no medicines).
+                window.pgdVaccineSavesDirectly = true;
+
+                // removeLastConsultationParam(): closing the summary drops ?last_consultation_id.
+                window.closePgdSummary = function (el) {
+                    const url = new URL(window.location.href);
+                    if (url.searchParams.has('last_consultation_id')) {
+                        url.searchParams.delete('last_consultation_id');
+                        window.location.href = url.toString();
+                        return;
+                    }
+                    closePopup(el.closest('[data-popup]'));
+                };
+
+                window.printPgdSummary = function (el) {
+                    printHtml('Summary', el.closest('[data-popup]').querySelector('[data-print-area]').innerHTML);
+                };
+
+                // mount(): ?last_consultation_id opens that consultation's summary.
+                @if (request()->filled('last_consultation_id') && $pgdConsultations->contains('id', request()->integer('last_consultation_id')))
+                    document.addEventListener('DOMContentLoaded', () => openPopup('pgd-summary-{{ request()->integer('last_consultation_id') }}'));
+                @endif
+            </script>
+            @endpush
             @push('scripts')
             <script>
                 // consultationType filter (All / PGD / IP) upstream re-queries Livewire.

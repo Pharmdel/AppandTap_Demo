@@ -2,7 +2,7 @@
 
 @php
     // Same items, icons and order as admin/includes/sidebar.blade.php, for a
-    // group with the IP clinic service switched on (as on the live pharmacy
+    // group with PGDs and the IP clinic service switched on (as on the live pharmacy
     // login): a Pharmacy then loses "Orders" and gains "Categorise Options"
     // and "Dispensed Consultations". 'portal' mirrors each item's @role gate;
     // a Group Owner reaches patients, orders and the calendar through
@@ -16,6 +16,9 @@
         ['id' => 'patients', 'route' => 'patients', 'label' => 'Patients', 'icon' => 'user', 'portal' => 'pharmacy'],
         ['id' => 'appointments', 'route' => 'appointments', 'label' => 'Calendar', 'icon' => 'calendar', 'portal' => 'pharmacy'],
         ['id' => 'services', 'route' => 'services', 'label' => 'Services', 'icon' => 'list', 'iconSize' => 'w-6 h-6', 'portal' => 'both'],
+        // The group has allow_pgd (and the IP clinic), so its Group Owner manages PGD clinicians and PGDs.
+        ['id' => 'pgd-clinician', 'route' => 'pgd-clinician', 'label' => 'Clinician', 'icon' => 'activity', 'iconSize' => 'w-6 h-6', 'portal' => 'group-owner'],
+        ['id' => 'groupowner-pgd', 'route' => 'groupowner-pgd', 'label' => 'PGDs', 'icon' => 'activity', 'iconSize' => 'w-6 h-6', 'portal' => 'group-owner'],
         ['id' => 'broadcast', 'route' => 'broadcast', 'label' => 'Broadcast', 'icon' => 'message-circle', 'portal' => 'pharmacy'],
         ['id' => 'repeat-orders', 'route' => 'repeat-orders', 'label' => 'Repeat Orders', 'icon' => 'refresh-ccw', 'portal' => 'pharmacy'],
         ['id' => 'categorise-options', 'route' => 'categorise-options', 'label' => 'Categorise Options', 'svg' => $categoriseIcon, 'portal' => 'pharmacy'],

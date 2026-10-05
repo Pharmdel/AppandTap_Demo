@@ -31,4 +31,11 @@ Route::prefix('pharmacy')->name('pharmacy-portal.')->controller(PharmacyPortalCo
     Route::get('/pharmacy-first-queries/{id}', 'pharmacyFirstQuery')->whereNumber('id')->name('pharmacy-first-query');
     Route::get('/categorise-options', 'categoriseOptions')->name('categorise-options');
     Route::get('/dispensed-consultations', 'dispensedConsultations')->name('dispensed-consultations');
+
+    // PGD (the group has allow_pgd): pgd-clinician, groupowner-pgd and pgd-consultation upstream.
+    Route::get('/pgd-clinician', 'pgdClinicians')->name('pgd-clinician');
+    Route::get('/groupowner-pgd', 'groupOwnerPgds')->name('groupowner-pgd');
+    Route::get('/pgd-consultation', 'pgdConsultation')->name('pgd-consultation');
+    Route::post('/pgd-consultation', 'pgdConsultationStore')->name('pgd-consultation.store');
+    Route::post('/pgd-consultation/{id}/request', 'pgdConsultationRequest')->whereNumber('id')->name('pgd-consultation.request');
 });

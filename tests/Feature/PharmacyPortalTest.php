@@ -22,6 +22,7 @@ class PharmacyPortalTest extends TestCase
             '/pharmacy/repeat-orders/1', '/pharmacy/repeat-orders/3', '/pharmacy/pharmacy-first-queries/1',
             '/pharmacy/patients/1?type=consultation', '/pharmacy/patients/6?type=patientinfo', '/pharmacy/broadcast/create?tab=1',
             '/pharmacy/broadcast?tab=1', '/pharmacy/info?tab=1', '/pharmacy/services?tab=1', '/pharmacy/settings?tab=1',
+            '/pharmacy/pgd-clinician', '/pharmacy/groupowner-pgd', '/pharmacy/patients/6?type=consultation',
         ];
 
         $cases = [];
