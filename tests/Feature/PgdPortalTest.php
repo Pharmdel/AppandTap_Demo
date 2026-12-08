@@ -116,7 +116,7 @@ class PgdPortalTest extends TestCase
             ->assertSee('Patient Information Leaflet')
             ->assertSeeInOrder(['Allergies', 'Current Medicines', 'Relevant Medical history', 'Family history', 'Lifestyle', 'Examination', 'Clinical Assessment', 'Clinical Decision'])
             ->assertSee('Respiratory rate (Resp/min)')
-            ->assertSee('Please confirm that you are Priya Shah and that you are', false)
+            ->assertSee('Please confirm that you are Patient Five and that you are', false)
             ->assertSee('End Consultation');
     }
 

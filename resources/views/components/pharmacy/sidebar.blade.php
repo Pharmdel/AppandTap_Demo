@@ -1,4 +1,4 @@
-@props(['activeTab' => null, 'portal' => 'group-owner', 'logo' => null])
+@props(['activeTab' => null, 'portal' => 'group-owner', 'logo' => null, 'ipPharmacy' => false])
 
 @php
     // Same items, icons and order as admin/includes/sidebar.blade.php, for a
@@ -21,14 +21,24 @@
         ['id' => 'groupowner-pgd', 'route' => 'groupowner-pgd', 'label' => 'PGDs', 'icon' => 'activity', 'iconSize' => 'w-6 h-6', 'portal' => 'group-owner'],
         ['id' => 'broadcast', 'route' => 'broadcast', 'label' => 'Broadcast', 'icon' => 'message-circle', 'portal' => 'pharmacy'],
         ['id' => 'repeat-orders', 'route' => 'repeat-orders', 'label' => 'Repeat Orders', 'icon' => 'refresh-ccw', 'portal' => 'pharmacy'],
+        ['id' => 'ip-medicine', 'route' => 'ip-medicine', 'label' => 'Medicine', 'icon' => 'pill', 'portal' => 'ip-pharmacy'],
         ['id' => 'categorise-options', 'route' => 'categorise-options', 'label' => 'Categorise Options', 'svg' => $categoriseIcon, 'portal' => 'pharmacy'],
         ['id' => 'dispensed-consultations', 'route' => 'dispensed-consultations', 'label' => 'Dispensed Consultations', 'svg' => $dispensedIcon, 'portal' => 'pharmacy'],
         ['id' => 'notifications', 'route' => 'notifications', 'label' => 'Notifications', 'icon' => 'bell', 'portal' => 'both'],
         ['id' => 'broadcast', 'route' => 'broadcast', 'label' => 'Broadcast', 'icon' => 'message-circle', 'portal' => 'group-owner'],
         ['id' => 'pharmacy-first-queries', 'route' => 'pharmacy-first-queries', 'label' => 'Pharmacy First Query', 'icon' => 'list', 'iconSize' => 'w-6 h-6', 'portal' => 'both'],
+        // The group's public website: page builder and SEO.
+        ['id' => 'manage-website', 'label' => 'Manage Website', 'icon' => 'globe', 'portal' => 'group-owner', 'children' => [
+            ['id' => 'website-pages', 'route' => 'website.pages', 'label' => 'Website Pages', 'icon' => 'file-text'],
+            ['id' => 'website-seo', 'route' => 'website.seo', 'label' => 'SEO Management', 'icon' => 'search'],
+        ]],
     ];
 
-    $navItems = array_filter($navItems, fn ($item) => in_array($item['portal'], ['both', $portal], true));
+    // The IP pharmacy login has its own, shorter menu: its consultations
+    // live on the dashboard, and Medicine is the list it prescribes from.
+    $navItems = $ipPharmacy
+        ? array_filter($navItems, fn ($item) => in_array($item['id'], ['dashboard', 'patients', 'appointments', 'ip-medicine', 'categorise-options'], true))
+        : array_filter($navItems, fn ($item) => in_array($item['portal'], ['both', $portal], true));
 @endphp
 
 <div class="h-[90px]">
@@ -40,6 +50,33 @@
 </div>
 <ul class="font-medium pt-10">
     @foreach ($navItems as $item)
+        @isset($item['children'])
+            {{-- A menu with sub-menus (Enigma's side-menu__sub-open), open while one of its pages is showing. --}}
+            @php $open = in_array($activeTab, array_column($item['children'], 'id'), true); @endphp
+            <li>
+                <a href="javascript:void(0);" data-submenu-toggle aria-expanded="{{ $open ? 'true' : 'false' }}"
+                   class="side-menu {{ $open ? 'side-menu--active side-menu--open' : '' }}">
+                    <div class="side-menu__icon">
+                        <i data-lucide="{{ $item['icon'] }}" class="stroke-1.5 w-5 h-5 mx-auto block"></i>
+                    </div>
+                    <div class="side-menu__title">
+                        {{ $item['label'] }}
+                        <div class="side-menu__sub-icon {{ $open ? 'transform rotate-180' : '' }}"><i data-lucide="chevron-down" class="stroke-1.5 w-5 h-5"></i></div>
+                    </div>
+                </a>
+                <ul class="{{ $open ? 'side-menu__sub-open' : '' }}">
+                    @foreach ($item['children'] as $child)
+                        <li>
+                            <a href="{{ route('pharmacy-portal.'.$child['route']) }}" class="side-menu {{ $activeTab === $child['id'] ? 'side-menu--active' : '' }}">
+                                <div class="side-menu__icon"><i data-lucide="{{ $child['icon'] }}" class="stroke-1.5 w-4 h-4 mx-auto block"></i></div>
+                                <div class="side-menu__title">{{ $child['label'] }}</div>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </li>
+            @continue
+        @endisset
         <li>
             <a href="{{ route('pharmacy-portal.'.$item['route']) }}"
                class="side-menu {{ $activeTab === $item['id'] ? 'side-menu--active' : '' }}">

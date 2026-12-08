@@ -80,8 +80,13 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
-    const modeButtons = modeSwitch.querySelectorAll('.mode-btn');
+    // Web, App and Website switch panels; Patient is a plain link to the
+    // pharmacy's public site. The indicator slides over every tab, links
+    // included, so its position is counted across all of them.
+    const modeButtons = modeSwitch.querySelectorAll('.mode-btn[data-mode]');
+    const allTabs = [...modeSwitch.querySelectorAll('.mode-btn')];
     const modePanels = document.querySelectorAll('.mode-panel');
+    const websiteFrame = document.querySelector('.website-frame');
 
     const activate = (mode) => {
         modeButtons.forEach((btn) => {
@@ -90,7 +95,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
         });
 
-        modeSwitch.classList.toggle('is-app', mode === 'app');
+        const index = allTabs.findIndex((btn) => btn.dataset.mode === mode);
+        modeSwitch.dataset.index = String(Math.max(index, 0));
 
         modePanels.forEach((panel) => {
             panel.classList.toggle('is-active', panel.dataset.panel === mode);
@@ -99,6 +105,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // The phone only has a measurable size once its panel is shown.
         if (mode === 'app') {
             fitPhoneScreen();
+        }
+
+        // The dashboard loads on first visit to its tab, not with the page.
+        if (mode === 'website' && websiteFrame && !websiteFrame.getAttribute('src')) {
+            websiteFrame.setAttribute('src', websiteFrame.dataset.src);
         }
     };
 
@@ -119,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ?mode= wins over the remembered mode so either panel can be linked to.
     const queryMode = new URLSearchParams(window.location.search).get('mode');
     const startMode = queryMode || readStore(STORE_MODE);
-    if (startMode === 'app' || startMode === 'web') {
+    if (['web', 'app', 'website'].includes(startMode)) {
         activate(startMode);
     }
 });

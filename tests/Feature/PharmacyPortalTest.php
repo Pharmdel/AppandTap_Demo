@@ -23,6 +23,7 @@ class PharmacyPortalTest extends TestCase
             '/pharmacy/patients/1?type=consultation', '/pharmacy/patients/6?type=patientinfo', '/pharmacy/broadcast/create?tab=1',
             '/pharmacy/broadcast?tab=1', '/pharmacy/info?tab=1', '/pharmacy/services?tab=1', '/pharmacy/settings?tab=1',
             '/pharmacy/pgd-clinician', '/pharmacy/groupowner-pgd', '/pharmacy/patients/6?type=consultation',
+            '/pharmacy/services/create', '/pharmacy/services/2/edit', '/pharmacy/services/7/edit',
         ];
 
         $cases = [];
@@ -74,7 +75,7 @@ class PharmacyPortalTest extends TestCase
 
         $this->get('/pharmacy/dashboard')
             ->assertOk()
-            ->assertSee('Wellcare Pharmacy - Riverside (P-0007)')
+            ->assertSee('Champion Pharmacy - Riverside (P-0007)')
             ->assertSee("Today's Re-order Reminder", false);
     }
 
@@ -122,12 +123,19 @@ class PharmacyPortalTest extends TestCase
         $this->get('/')->assertOk()->assertDontSee('role-switch', false);
     }
 
+    public function test_preview_bar_links_to_the_pharmdel_login_in_the_same_tab(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<a class="preview-link" href="https://pharmdel-demo-production.up.railway.app/">Pharmdel Login</a>', false);
+    }
+
     public function test_group_owner_reaches_patients_through_the_pharmacy_tabs(): void
     {
         $response = $this->withSession(['portal' => Portal::GROUP_OWNER])->get('/pharmacy/patients');
 
         $response->assertOk();
-        $response->assertSee('Pharmacies (3)');
+        $response->assertSee('Pharmacies (4)');
         $response->assertSee('Pharmacy Info');
     }
 
@@ -183,7 +191,7 @@ class PharmacyPortalTest extends TestCase
         $this->withSession(['portal' => Portal::GROUP_OWNER])->get($url)
             ->assertOk()
             ->assertSee('Go Back')
-            ->assertSee('Wellcare Pharmacy - Riverside (P-0007)')
+            ->assertSee('Champion Pharmacy - Riverside (P-0007)')
             ->assertSee('Reminder: blood pressure check on 2 Oct.');
     }
 
@@ -202,12 +210,12 @@ class PharmacyPortalTest extends TestCase
             ->assertOk()
             ->assertSee('Patients (96)')
             // Newest sign-up first, as upstream's orderBy('created_at', 'DESC').
-            ->assertSeeInOrder(['Olivia Grant (28/07/1979)', 'Priya Shah (17/01/1994)', 'Hannah Brooks', 'Emily Carter (14/03/1991)'])
+            ->assertSeeInOrder(['Patient Four (28/07/1979)', 'Patient Five (17/01/1994)', 'Patient Ten', 'Patient One (14/03/1991)'])
             ->assertSee('Unapproved')
             ->assertSee('Export Patients')
             // PatientController@index (upstream) defaults the right pane to
             // the pharmacy's most recently added patient, on its Booking tab.
-            ->assertSee('Priya Shah')
+            ->assertSee('Patient Five')
             ->assertSee('Weight Management Support')
             ->assertDontSee('no-record-found-new.png', false);
     }
@@ -225,8 +233,8 @@ class PharmacyPortalTest extends TestCase
         // Page 2 is the next ten sign-ups; rows keep the page, as upstream.
         $this->withSession($session)->get('/pharmacy/patients?page=2')
             ->assertOk()
-            ->assertSee('Adam Ahmed')
-            ->assertDontSee('Emily Carter (14/03/1991)')
+            ->assertSee('Patient Sixteen')
+            ->assertDontSee('Patient One (14/03/1991)')
             ->assertSee('/pharmacy/patients/16?type=consultation&amp;page=2', false);
 
         // Tabs of the open patient carry the list's page and search.
@@ -239,10 +247,10 @@ class PharmacyPortalTest extends TestCase
     {
         $session = ['portal' => Portal::PHARMACY, 'pharmacy_id' => 1];
 
-        $this->withSession($session)->get('/pharmacy/patients?search=priya+shah')
+        $this->withSession($session)->get('/pharmacy/patients?search=patient.five.ch%40')
             ->assertOk()
             ->assertSee('Patients (1)')
-            ->assertSee('/pharmacy/patients/6?type=consultation&amp;search=priya%20shah&amp;page=1', false)
+            ->assertSee('/pharmacy/patients/6?type=consultation&amp;search=patient.five.ch%40&amp;page=1', false)
             ->assertDontSee('Go to page 2');
 
         $this->withSession($session)->get('/pharmacy/patients?search=W8+6EB')
@@ -292,23 +300,23 @@ class PharmacyPortalTest extends TestCase
         $this->withSession(['portal' => Portal::PHARMACY, 'pharmacy_id' => 1])->get('/pharmacy/patients')
             ->assertOk()
             ->assertSee('Patients (96)')
-            ->assertSee('Emily Carter')
-            ->assertSee('Chloe Evans')
-            ->assertDontSee('James Whitfield')
-            ->assertDontSee('Daniel Hughes');
+            ->assertSee('Patient One (14/03/1991)')
+            ->assertSee('Patient Nine (03/09/2001)')
+            ->assertDontSee('Patient One (02/11/1985)')
+            ->assertDontSee('Patient Two (30/10/1971)');
 
         $this->withSession(['portal' => Portal::PHARMACY, 'pharmacy_id' => 2])->get('/pharmacy/patients')
             ->assertOk()
             ->assertSee('Patients (58)')
-            ->assertSee('James Whitfield')
-            ->assertSee('Daniel Hughes')
-            ->assertDontSee('Emily Carter');
+            ->assertSee('Patient One (02/11/1985)')
+            ->assertSee('Patient Two (30/10/1971)')
+            ->assertDontSee('Patient One (14/03/1991)');
 
         // The Group Owner's pharmacy.show frame follows the pharmacy tab.
         $this->withSession(['portal' => Portal::GROUP_OWNER])->get('/pharmacy/patients?pharmacy=2')
             ->assertOk()
-            ->assertSee('James Whitfield')
-            ->assertDontSee('Emily Carter');
+            ->assertSee('/pharmacy/patients/2?', false)
+            ->assertDontSee('/pharmacy/patients/1?', false);
 
         // A Pharmacy can't reach a patient belonging to another pharmacy.
         $this->withSession(['portal' => Portal::PHARMACY, 'pharmacy_id' => 1])->get('/pharmacy/patients/7?type=patientinfo')
@@ -326,9 +334,9 @@ class PharmacyPortalTest extends TestCase
             ->assertSee('Patient Info')
             ->assertSee('Date Requested')
             ->assertSeeInOrder([
-                'Hannah Brooks', 'Levothyroxine 75mcg Tablets (28)', '27/09/2026',
-                'Emily Carter', 'Metformin 500mg Tablets (56)', '20/09/2026',
-                'Sarah Bennett', 'Atorvastatin 20mg Tablets (28)', '12/09/2026',
+                'Patient Ten', 'Levothyroxine 75mcg Tablets (28)', '27/09/2026',
+                'Patient One', 'Metformin 500mg Tablets (56)', '20/09/2026',
+                'Patient Two', 'Atorvastatin 20mg Tablets (28)', '12/09/2026',
             ])
             ->assertSee('admin/js/dataTables-new.js', false)
             ->assertSee("new DataTable('#example'", false)
@@ -427,6 +435,83 @@ class PharmacyPortalTest extends TestCase
             ->assertSee('Read More');
     }
 
+    public function test_service_list_links_to_add_and_edit(): void
+    {
+        $this->withSession(['portal' => Portal::PHARMACY])->get('/pharmacy/services')
+            ->assertOk()
+            ->assertSee('href="'.route('pharmacy-portal.services.create').'"', false)
+            ->assertSee('href="'.route('pharmacy-portal.services.edit', 1).'"', false);
+    }
+
+    public function test_add_service_page_shows_the_setting_form(): void
+    {
+        $this->withSession(['portal' => Portal::GROUP_OWNER])->get('/pharmacy/services/create')
+            ->assertOk()
+            ->assertSee('Select service')
+            ->assertSee('Weight Loss &amp; Management', false)
+            ->assertSee('name="pharmacy[]"', false)
+            ->assertSee('Allow IP Consultation')
+            ->assertSeeInOrder(['Service', 'Availability', 'Details', 'Category', 'Consultation type', 'Practitioner type', 'Service charge', 'Service duration (minutes)', 'Concurrent slots', 'Start date', 'End date', 'Attach form'])
+            ->assertSee('Add service')
+            ->assertDontSee('data-tab="schedule"', false);
+    }
+
+    public function test_adding_a_service_puts_it_in_the_list(): void
+    {
+        $this->withSession(['portal' => Portal::GROUP_OWNER])->post('/pharmacy/services', [
+            'service_id' => 'ear-wax', 'pharmacy' => [1, 2], 'book_app' => '1',
+            'category' => 'Other', 'consultation_type' => 'Private', 'practitioner_type' => 'Pharmacist',
+            'type' => '1', 'amount' => '45', 'service_duration' => '15', 'concurrent_slots' => '1',
+        ])->assertRedirect(route('pharmacy-portal.services'))->assertSessionHas('status', 'Service added successfully.');
+
+        $this->get('/pharmacy/services')->assertOk()->assertSee('Ear Wax Removal')->assertSee('£45');
+        $this->get('/pharmacy/services/100/edit')->assertOk()->assertSee('Ear Wax Removal');
+    }
+
+    public function test_adding_a_service_needs_the_required_details(): void
+    {
+        $this->withSession(['portal' => Portal::GROUP_OWNER])->post('/pharmacy/services', ['type' => '1'])
+            ->assertSessionHasErrors(['service_id', 'pharmacy', 'category', 'consultation_type', 'practitioner_type', 'amount', 'service_duration', 'concurrent_slots']);
+    }
+
+    public function test_edit_service_page_has_setting_and_schedule_tabs(): void
+    {
+        $this->withSession(['portal' => Portal::PHARMACY])->get('/pharmacy/services/2/edit')
+            ->assertOk()
+            ->assertSee('Weight Management Service')
+            ->assertSeeInOrder(['data-tab="setting"', 'data-tab="schedule"'], false)
+            ->assertSee('<option value="Weight Management" selected>', false)
+            ->assertSeeInOrder(['Practitioner type', 'Service duration (minutes)', 'Concurrent slots', 'Service charge', 'Start date'])
+            ->assertSee('Working hours (default)')
+            ->assertSee('Date-specific hours')
+            ->assertSee('name="time_slots[MON][09:00]" value="1" checked', false)
+            ->assertSee('name="time_slots[SUN][09:00]" value="1"  disabled', false)
+            ->assertSee('>Save</button>', false);
+    }
+
+    public function test_editing_a_service_saves_its_settings_and_hours(): void
+    {
+        $this->withSession(['portal' => Portal::PHARMACY])->patch('/pharmacy/services/4', [
+            'book_phone' => '1', 'category' => 'Other', 'consultation_type' => 'Private', 'practitioner_type' => 'Technician',
+            'type' => '1', 'amount' => '12', 'service_duration_val' => '20', 'concurrent_slots' => '2',
+            'time_slots' => ['MON' => ['09:00' => '1', '09:20' => '1']],
+            'date_slots' => '{"2026-12-24":["10:00"]}',
+        ])->assertRedirect(route('pharmacy-portal.services'))->assertSessionHas('status', 'Service updated successfully.');
+
+        $this->get('/pharmacy/services')->assertSee('£12');
+        $this->get('/pharmacy/services/4/edit')
+            ->assertSee('<option value="Technician" selected>', false)
+            ->assertSee('<option value="20" selected>', false)
+            ->assertSee('name="time_slots[MON][09:00]" value="1" checked', false)
+            ->assertDontSee('name="time_slots[TUE][09:00]" value="1" checked', false)
+            ->assertSee('2026-12-24');
+    }
+
+    public function test_unknown_service_is_not_found(): void
+    {
+        $this->withSession(['portal' => Portal::PHARMACY])->get('/pharmacy/services/999/edit')->assertNotFound();
+    }
+
     public function test_broadcast_pages_follow_the_role(): void
     {
         $this->withSession(['portal' => Portal::PHARMACY])->get('/pharmacy/broadcast')
@@ -451,7 +536,7 @@ class PharmacyPortalTest extends TestCase
     {
         $this->withSession(['portal' => Portal::PHARMACY])->get('/pharmacy/repeat-orders')
             ->assertOk()
-            ->assertSee('Margaret Ellis')
+            ->assertSee('Patient Ninety Seven')
             ->assertSee(route('pharmacy-portal.repeat-order-medicine', 1), false)
             ->assertSee('Create New');
 
@@ -471,7 +556,8 @@ class PharmacyPortalTest extends TestCase
             ->assertOk()
             ->assertSee('Appointment Booked')
             ->assertSee(route('pharmacy-portal.pharmacy-first-query', 1), false)
-            ->assertDontSee('James Whitfield');
+            // Riverside's query isn't listed for High Street.
+            ->assertDontSee(route('pharmacy-portal.pharmacy-first-query', 3).'"', false);
 
         $this->withSession(['portal' => Portal::PHARMACY])->get('/pharmacy/pharmacy-first-queries/1')
             ->assertOk()

@@ -54,22 +54,22 @@ class Pgd
     {
         return [
             [
-                'id' => 1, 'name' => 'Dr. Femi Adeyemi', 'email' => 'f.adeyemi@wellcare.example', 'gphc_number' => '2087341', 'dob' => '12/06/1981',
+                'id' => 1, 'name' => 'Dr. Femi Adeyemi', 'email' => 'f.adeyemi@champion.example', 'gphc_number' => '2087341', 'dob' => '12/06/1981',
                 'insurance_name' => 'PDA Professional Indemnity', 'insurance_expiry_date' => '31/12/2026', 'agreement_certificate' => true,
                 'pgds' => [1, 2, 3], 'certificates' => [1, 2, 3], 'pharmacies' => [1, 2], 'status' => 1,
             ],
             [
-                'id' => 2, 'name' => 'Rebecca Lawson', 'email' => 'r.lawson@wellcare.example', 'gphc_number' => '2079915', 'dob' => '03/02/1987',
+                'id' => 2, 'name' => 'Rebecca Lawson', 'email' => 'r.lawson@champion.example', 'gphc_number' => '2079915', 'dob' => '03/02/1987',
                 'insurance_name' => 'Numark Indemnity', 'insurance_expiry_date' => '30/04/2027', 'agreement_certificate' => true,
                 'pgds' => [1, 2], 'certificates' => [1], 'pharmacies' => [1], 'status' => 1,
             ],
             [
-                'id' => 3, 'name' => 'Marcus Delaney', 'email' => 'm.delaney@wellcare.example', 'gphc_number' => '2091187', 'dob' => '19/09/1990',
+                'id' => 3, 'name' => 'Marcus Delaney', 'email' => 'm.delaney@champion.example', 'gphc_number' => '2091187', 'dob' => '19/09/1990',
                 'insurance_name' => 'PDA Professional Indemnity', 'insurance_expiry_date' => '28/02/2027', 'agreement_certificate' => false,
                 'pgds' => [3], 'certificates' => [], 'pharmacies' => [2], 'status' => 1,
             ],
             [
-                'id' => 4, 'name' => 'Sofia Marin', 'email' => 's.marin@wellcare.example', 'gphc_number' => '2064452', 'dob' => '27/11/1984',
+                'id' => 4, 'name' => 'Sofia Marin', 'email' => 's.marin@champion.example', 'gphc_number' => '2064452', 'dob' => '27/11/1984',
                 'insurance_name' => '', 'insurance_expiry_date' => '', 'agreement_certificate' => false,
                 'pgds' => [], 'certificates' => [], 'pharmacies' => [1], 'status' => 0,
             ],
@@ -106,7 +106,7 @@ class Pgd
 
     public static function gender(array $patient): string
     {
-        return in_array($patient['first_name'], self::FEMALE_NAMES, true) ? 'Female' : 'Male';
+        return $patient['gender'] ?? (in_array($patient['first_name'], self::FEMALE_NAMES, true) ? 'Female' : 'Male');
     }
 
     public static function age(array $patient): int

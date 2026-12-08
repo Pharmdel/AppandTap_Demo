@@ -1,12 +1,6 @@
-/* Preview shell: Web / App mode switch, same structure as the Pharmdel
-   preview. The portal and the app each live in an iframe so their own
-   styles stay isolated from these. */
-
-:root {
-    --preview-bar-h: 57px;
-    --brand-top: #0070D5;
-    --brand-bottom: #002B56;
-}
+/* Preview shell: the Web / App / Website panels, same structure as the
+   Pharmdel preview. The portal and the app each live in an iframe so their
+   own styles stay isolated from these. The bar itself is preview-bar.css. */
 
 *,
 *::before,
@@ -29,50 +23,6 @@ button {
     border: none;
     background: none;
     color: inherit;
-}
-
-.preview-bar {
-    height: var(--preview-bar-h);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #061426;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.mode-switch {
-    position: relative;
-    display: inline-flex;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 999px;
-    padding: 4px;
-}
-
-.mode-switch-indicator {
-    position: absolute;
-    inset: 4px 50% 4px 4px;
-    border-radius: 999px;
-    background: linear-gradient(180deg, var(--brand-top) 0%, var(--brand-bottom) 100%);
-    box-shadow: 0 6px 18px -6px rgba(0, 112, 213, 0.8);
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.mode-switch.is-app .mode-switch-indicator {
-    transform: translateX(100%);
-}
-
-.mode-btn {
-    position: relative;
-    z-index: 1;
-    padding: 7px 30px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #9fb3c8;
-    transition: color 0.25s ease;
-}
-.mode-btn.is-active {
-    color: #fff;
 }
 
 .mode-panel {

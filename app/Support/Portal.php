@@ -31,6 +31,15 @@ class Portal
         return self::current() === self::GROUP_OWNER;
     }
 
+    /**
+     * Signed in as the group's IP pharmacy, which runs the IP consultations
+     * the other pharmacies request.
+     */
+    public static function isIpPharmacy(): bool
+    {
+        return ! self::isGroupOwner() && (self::pharmacy()['is_ip'] ?? false);
+    }
+
     public static function findPharmacy(int $id): ?array
     {
         return collect(DemoData::staffPharmacies())->firstWhere('id', $id);

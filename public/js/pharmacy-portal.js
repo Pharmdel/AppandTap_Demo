@@ -65,6 +65,19 @@
         }
     });
 
+    /* ---------- Side menu: menus with sub-menus (Manage Website) ---------- */
+    document.addEventListener('click', function (event) {
+        const toggle = event.target.closest('[data-submenu-toggle]');
+        if (!toggle) { return; }
+        event.preventDefault();
+        const submenu = toggle.nextElementSibling;
+        const open = !submenu.classList.contains('side-menu__sub-open');
+        submenu.classList.toggle('side-menu__sub-open', open);
+        toggle.classList.toggle('side-menu--open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.querySelector('.side-menu__sub-icon')?.classList.toggle('rotate-180', open);
+    });
+
     document.addEventListener('keydown', function (event) {
         if (event.key !== 'Escape') { return; }
         const modal = document.querySelector('.modal.show');
