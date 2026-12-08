@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Support\DemoData;
 use App\Support\Pgd;
 use App\Support\Portal;
+use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -69,6 +70,49 @@ class PharmacyPortalController extends Controller
     public function newPatients(): View
     {
         return $this->page('new-patients', 'patients', 'Patient List');
+    }
+
+    /**
+     * PatientList@createPatient upstream: the Pharmacy list's "+" popup. Same
+     * rules and messages, then on to the new patient's Consultation tab.
+     */
+    public function patientStore(Request $request): JsonResponse
+    {
+        abort_if(Portal::isGroupOwner(), 403);
+
+        $data = $request->validate([
+            'first_name' => ['required', 'string', 'max:100'],
+            'last_name' => ['nullable', 'string', 'max:100'],
+            'dob' => ['required', 'date_format:d/m/Y', 'before_or_equal:today', 'after_or_equal:1900-01-01'],
+            'gender' => ['required', 'in:Male,Female,Other'],
+            'email' => ['bail', 'required', 'email', function (string $attribute, string $value, Closure $fail): void {
+                // Upstream only refuses an email another IP patient already has.
+                $taken = collect(DemoData::staffPatients())->where('user_type', 'IP')
+                    ->contains(fn (array $p) => strcasecmp($p['email'], $value) === 0);
+
+                if ($taken) {
+                    $fail('This email is already in use.');
+                }
+            }],
+            'phone' => ['required', 'string', 'max:20'],
+            'address' => ['required', 'string', 'max:255'],
+        ], [
+            'first_name.required' => 'Please enter first name.',
+            'email.required' => 'Please enter email address.',
+            'email.email' => 'Please enter a valid email address.',
+            'phone.required' => 'Please enter phone number.',
+            'address.required' => 'Please enter address.',
+            'dob.required' => 'Please select the date of birth.',
+            'dob.date_format' => 'The date of birth must be in the DD/MM/YYYY format.',
+            'dob.before_or_equal' => 'The date of birth cannot be a future date.',
+            'dob.after_or_equal' => 'The date of birth must be on or after January 1, 1900.',
+        ]);
+
+        $patient = DemoData::storeStaffPatient(Portal::pharmacy()['id'], $data);
+
+        return response()->json([
+            'url' => route('pharmacy-portal.patient-detail', ['id' => $patient['id'], 'type' => 'consultation', 'page' => 1]),
+        ]);
     }
 
     /**
@@ -323,6 +367,9 @@ class PharmacyPortalController extends Controller
         $framePharmacy = Portal::findPharmacy(request()->integer('pharmacy')) ?? DemoData::staffPharmacies()[0];
 
         return view("pharmacy.pages.{$view}", [
+            // $demo is shared at boot, before the session starts, so re-read
+            // the patients to include the ones created in this session.
+            'demo' => array_replace(view()->shared('demo'), ['staff_patients' => DemoData::staffPatients()]),
             'portal' => $portal,
             'isGroupOwner' => $isGroupOwner,
             'currentPharmacy' => $currentPharmacy,

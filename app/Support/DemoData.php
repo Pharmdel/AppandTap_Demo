@@ -525,7 +525,29 @@ class DemoData
         ];
 
         // Upstream's patient queries all orderBy('created_at', 'DESC').
-        return collect([...$patients, ...self::rosterPatients($patients)])->sortByDesc('created_at')->values()->all();
+        return collect([...session('created_patients', []), ...$patients, ...self::rosterPatients($patients)])->sortByDesc('created_at')->values()->all();
+    }
+
+    /**
+     * Create Patient: the live site saves an approved IP patient; the demo
+     * keeps it in the session, newest first.
+     *
+     * @param  array{first_name: string, last_name?: ?string, dob: string, gender: string, email: string, phone: string, address: string}  $data
+     * @return array<string, mixed>
+     */
+    public static function storeStaffPatient(int $pharmacyId, array $data): array
+    {
+        $patient = [
+            'id' => max(array_column(self::staffPatients(), 'id')) + 1,
+            'first_name' => $data['first_name'], 'last_name' => $data['last_name'] ?? '', 'dob' => $data['dob'], 'gender' => $data['gender'],
+            'email' => $data['email'], 'contact_number' => $data['phone'], 'address_line_1' => $data['address'], 'postcode' => '',
+            'nhs_number' => null, 'user_type' => 'IP', 'status' => 'active', 'pharmacy_id' => $pharmacyId,
+            'created_at' => now()->toDateString(), 'notes' => '', 'repeat_meds' => [], 'chat' => [],
+        ];
+
+        session(['created_patients' => [$patient, ...session('created_patients', [])]]);
+
+        return $patient;
     }
 
     /**

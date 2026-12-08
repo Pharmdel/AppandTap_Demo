@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Support\Portal;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 class PharmacyPortalTest extends TestCase
@@ -509,5 +510,78 @@ class PharmacyPortalTest extends TestCase
         $this->get('/pharmacy/dashboard')
             ->assertSee('sweetalert2@11', false)
             ->assertSee('js/pharmacy-portal.js', false);
+    }
+
+    public function test_pharmacy_patient_list_plus_icon_has_a_create_patient_popup(): void
+    {
+        $this->withSession(['portal' => Portal::PHARMACY])->get('/pharmacy/patients')
+            ->assertOk()
+            ->assertSee('data-patient-create-open', false)
+            ->assertSee('id="patient-create"', false);
+    }
+
+    public function test_created_patient_is_listed_first_and_opens_on_every_tab(): void
+    {
+        $this->withSession(['portal' => Portal::PHARMACY, 'pharmacy_id' => 1]);
+
+        $url = $this->postJson('/pharmacy/patients', $this->newPatient(['last_name' => '']))
+            ->assertOk()
+            ->json('url');
+
+        $this->assertStringContainsString('type=consultation', $url);
+        $this->get($url)->assertOk()->assertSee('Noah')->assertSee('Start new consultation');
+        $this->get('/pharmacy/patients')
+            ->assertSee('Patients (97)')
+            ->assertSeeInOrder(['Noah  (09/02/1990)', 'Olivia Grant']);
+
+        foreach (['notes', 'booking', 'patientinfo'] as $type) {
+            $this->get(strtok($url, '?')."?type={$type}")->assertOk()->assertDontSee('Undefined array key', false);
+        }
+    }
+
+    public function test_create_patient_requires_the_live_fields(): void
+    {
+        $this->withSession(['portal' => Portal::PHARMACY])->postJson('/pharmacy/patients', [])
+            ->assertJsonValidationErrors([
+                'first_name' => 'Please enter first name.',
+                'dob' => 'Please select the date of birth.',
+                'email' => 'Please enter email address.',
+                'phone' => 'Please enter phone number.',
+                'address' => 'Please enter address.',
+            ])
+            ->assertJsonMissingValidationErrors('last_name');
+    }
+
+    #[TestWith(['31/02/1990', 'The date of birth must be in the DD/MM/YYYY format.'])]
+    #[TestWith(['01/01/2999', 'The date of birth cannot be a future date.'])]
+    #[TestWith(['31/12/1899', 'The date of birth must be on or after January 1, 1900.'])]
+    public function test_create_patient_rejects_an_impossible_date_of_birth(string $dob, string $message): void
+    {
+        $this->withSession(['portal' => Portal::PHARMACY])->postJson('/pharmacy/patients', $this->newPatient(['dob' => $dob]))
+            ->assertJsonValidationErrors(['dob' => $message]);
+    }
+
+    public function test_create_patient_rejects_an_email_another_created_patient_has(): void
+    {
+        $this->withSession(['portal' => Portal::PHARMACY]);
+        $this->postJson('/pharmacy/patients', $this->newPatient())->assertOk();
+
+        $this->postJson('/pharmacy/patients', $this->newPatient(['email' => 'NOAH.FIELD@example.com']))
+            ->assertJsonValidationErrors(['email' => 'This email is already in use.']);
+    }
+
+    public function test_group_owner_cannot_create_a_patient(): void
+    {
+        $this->withSession(['portal' => Portal::GROUP_OWNER])->postJson('/pharmacy/patients', $this->newPatient())
+            ->assertForbidden()
+            ->assertSessionMissing('created_patients');
+    }
+
+    private function newPatient(array $overrides = []): array
+    {
+        return $overrides + [
+            'first_name' => 'Noah', 'last_name' => 'Field', 'dob' => '09/02/1990', 'gender' => 'Male',
+            'email' => 'noah.field@example.com', 'phone' => '07111222333', 'address' => '1 Test Street',
+        ];
     }
 }

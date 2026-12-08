@@ -23,7 +23,7 @@
         <h1 data-live-region="count" class="transition duration-200 inline-flex items-center justify-center py-2 px-3 rounded-md font-medium text-xl">Patients ({{ $elements->total() }})</h1>
         <div class="flex items-center gap-2.5">
             <div class="{{ $iconButton }} mr-1">
-                <a href="javascript:void(0);" class="flex h-full items-center justify-center">
+                <a href="javascript:void(0);" class="flex h-full items-center justify-center" data-patient-create-open aria-label="Create Patient">
                     <span><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#002c57] group-hover:text-white"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
                 </a>
                 <div class="{{ $tooltip }}">Create Patient</div>

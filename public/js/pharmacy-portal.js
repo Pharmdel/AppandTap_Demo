@@ -286,6 +286,99 @@
         });
     };
 
+    /* ---------- patient-list.blade.php: Create Patient offcanvas ---------- */
+    let createPatientHideTimer;
+
+    function showCreatePatientErrors(form, errors) {
+        form.querySelectorAll('[data-error]').forEach((el) => { el.textContent = errors[el.dataset.error]?.[0] ?? ''; });
+    }
+
+    function setCreatePatientBusy(form, busy) {
+        const button = form.querySelector('[type="submit"]');
+        button.disabled = busy;
+        button.textContent = busy ? 'Creating...' : 'Create Patient';
+    }
+
+    function setCreatePatientOpen(open) {
+        const root = document.getElementById('patient-create');
+        if (!root) { return; }
+        const form = root.querySelector('form');
+        clearTimeout(createPatientHideTimer);
+
+        if (open) {
+            form.reset();
+            showCreatePatientErrors(form, {});
+            setCreatePatientBusy(form, false);
+            root.classList.remove('invisible');
+            form.getBoundingClientRect(); // reflow, so the panel slides in
+        } else {
+            createPatientHideTimer = setTimeout(() => root.classList.add('invisible'), 300);
+        }
+
+        form.classList.toggle('translate-x-full', !open);
+        form.classList.toggle('translate-x-0', open);
+        root.querySelector('[data-patient-create-backdrop]').classList.toggle('opacity-0', !open);
+        if (open) { form.elements.first_name.focus({ preventScroll: true }); }
+    }
+
+    document.addEventListener('click', function (event) {
+        if (event.target.closest('[data-patient-create-open]')) { setCreatePatientOpen(true); }
+        if (event.target.closest('[data-patient-create-close]')) { setCreatePatientOpen(false); }
+        if (event.target.closest('#patient-create [data-dob-open]')) {
+            document.querySelector('#patient-create [data-dob-picker]').showPicker?.();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && document.querySelector('#patient-create:not(.invisible)')) { setCreatePatientOpen(false); }
+    });
+
+    // Typed DOB: digits only, slashes added; phone: isNumber() upstream.
+    document.addEventListener('input', function (event) {
+        const input = event.target;
+        if (input.matches('#patient-create [data-dob]')) {
+            const digits = input.value.replace(/\D/g, '').slice(0, 8);
+            input.value = [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4)].filter(Boolean).join('/');
+        } else if (input.matches('#patient-create [name="phone"]')) {
+            input.value = input.value.replace(/[^\d.]/g, '');
+        }
+    });
+
+    // An impossible, pre-1900 or future DOB is cleared, as upstream does.
+    document.addEventListener('change', function (event) {
+        const input = event.target;
+        if (input.matches('#patient-create [data-dob-picker]')) {
+            document.querySelector('#patient-create [data-dob]').value = input.value.split('-').reverse().join('/');
+        } else if (input.matches('#patient-create [data-dob]') && input.value) {
+            const [day, month, year] = input.value.split('/').map(Number);
+            const date = new Date(year, month - 1, day);
+            const valid = year >= 1900 && date.getDate() === day && date.getMonth() === month - 1 && date <= new Date();
+            if (!valid) { input.value = ''; }
+        }
+    });
+
+    document.addEventListener('submit', async function (event) {
+        const form = event.target;
+        if (!form.matches('#patient-create form')) { return; }
+        event.preventDefault();
+        showCreatePatientErrors(form, {});
+        setCreatePatientBusy(form, true);
+
+        try {
+            const response = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+            const body = await response.json();
+            if (response.ok) {
+                window.location.href = body.url;
+                return;
+            }
+            if (response.status !== 422) { throw new Error(body.message); }
+            showCreatePatientErrors(form, body.errors);
+        } catch (error) {
+            showCreatePatientErrors(form, { form: ['An error occurred. Please try again.'] });
+        }
+        setCreatePatientBusy(form, false);
+    });
+
     /* ---------- admin/includes/chatinterface.blade.php ---------- */
     window.sendMessage = function () {
         const input = document.getElementById('message');

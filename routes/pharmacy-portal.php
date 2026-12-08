@@ -14,6 +14,7 @@ Route::prefix('pharmacy')->name('pharmacy-portal.')->controller(PharmacyPortalCo
 
     Route::get('/dashboard', 'dashboard')->name('dashboard');
     Route::get('/patients', 'patients')->name('patients');
+    Route::post('/patients', 'patientStore')->name('patients.store');
     Route::get('/new-patients', 'newPatients')->name('new-patients');
     Route::get('/patients/{id}', 'patientDetail')->whereNumber('id')->name('patient-detail');
     Route::get('/appointments', 'appointments')->name('appointments');

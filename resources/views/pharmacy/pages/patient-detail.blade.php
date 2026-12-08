@@ -52,5 +52,6 @@
         </div>
     </div>
     @include('pharmacy.partials.patient-export-modal')
+    @include('pharmacy.partials.patient-create-modal')
 @endif
 @endsection

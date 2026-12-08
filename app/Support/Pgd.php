@@ -106,7 +106,7 @@ class Pgd
 
     public static function gender(array $patient): string
     {
-        return in_array($patient['first_name'], self::FEMALE_NAMES, true) ? 'Female' : 'Male';
+        return $patient['gender'] ?? (in_array($patient['first_name'], self::FEMALE_NAMES, true) ? 'Female' : 'Male');
     }
 
     public static function age(array $patient): int
