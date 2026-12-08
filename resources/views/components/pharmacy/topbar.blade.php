@@ -55,7 +55,12 @@
                         @php $isSelected = ! $isGroupOwner && $ph['id'] === $pharmacy['id']; @endphp
                         <a href="{{ route('pharmacy-portal.switch', ['pharmacy', $ph['id']]) }}" role="option" aria-selected="{{ $isSelected ? 'true' : 'false' }}"
                            class="portal-option block px-4 py-2 border-b border-slate-200 last:border-b-0 hover:bg-skyBlueClr {{ $isSelected ? 'bg-skyBlueClr' : '' }}">
-                            <span class="block font-semibold text-slate-800">{{ $ph['name'] }} ({{ $ph['site_code'] }})</span>
+                            <span class="flex items-center gap-2 font-semibold text-slate-800">
+                                {{ $ph['name'] }} ({{ $ph['site_code'] }})
+                                @if ($ph['is_ip'] ?? false)
+                                    <span class="shrink-0 rounded-full bg-[#E6F1FB] text-[#0070D5] text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5">IP Prescriber</span>
+                                @endif
+                            </span>
                             <span class="block text-xs text-slate-500">{{ $ph['address'] }}</span>
                         </a>
                     @endforeach

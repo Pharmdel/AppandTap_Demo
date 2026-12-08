@@ -228,7 +228,11 @@
     </div>
 </x-pharmacy.popup>
 
-@unless ($isGroupOwner)
+@if ($isIpPharmacy)
+    @include('pharmacy.partials.ip.dashboard-popups')
+@endif
+
+@unless ($isGroupOwner || $isIpPharmacy)
     {{-- ip-consultation-request.blade.php: "IP Clinic Appointment Popup" --}}
     <x-pharmacy.popup id="ip-consultation-popup" box="max-w-[90%] p-7-- pt-7 rounded-[36px]">
         <div class="">

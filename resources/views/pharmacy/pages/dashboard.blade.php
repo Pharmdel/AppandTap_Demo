@@ -39,6 +39,9 @@
     @endif
 
     {{-- livewire/admin/dashboard/group-dashboard.blade.php: Widgets --}}
+    @if ($isIpPharmacy)
+        @include('pharmacy.partials.ip.dashboard-cards')
+    @else
     <div class="grid grid-cols-2 lg:grid-cols-3 {{ $isGroupOwner ? 'xl:grid-cols-5' : 'xl:grid-cols-3 2xl:grid-cols-6' }} gap-x-6 gap-y-5 col-span-12">
         <div class="p-4 bg-white rounded-3xl flex flex-col cursor-pointer" data-popup-open="{{ $isGroupOwner ? 'pharmacy-patients-popup' : 'awaiting-patients-popup' }}">
             <h3 class="text-grayish-blue font-medium text-sm mb-3 {{ $isGroupOwner ? '' : 'underline' }}">
@@ -106,6 +109,7 @@
             <p class="text-twilight-blue font-bold text-base leadigng-none mt-auto">{{ $stats['video_call_mins'] }}</p>
         </div>
     </div>
+    @endif
 
     {{-- livewire/admin/dashboard/appointment-detail.blade.php --}}
     <div class="col-span-12 xl:col-span-12 relative">
@@ -148,8 +152,13 @@
         </div>
     </div>
 
+    {{-- The IP pharmacy's own tables: requests to consult on, and completed ones. --}}
+    @if ($isIpPharmacy)
+        @include('pharmacy.partials.ip.dashboard-tables')
+    @endif
+
     {{-- livewire/admin/dashboard/ip-consultation-request.blade.php (Pharmacy role) --}}
-    @unless ($isGroupOwner)
+    @unless ($isGroupOwner || $isIpPharmacy)
         <div class="col-span-12 xl:col-span-12 relative">
             <div class="p-6 bg-white rounded-3xl h-full min-h-[375px] max-h-[375px] flex flex-col">
                 <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">

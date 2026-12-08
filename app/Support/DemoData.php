@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 
 /**
  * Single source of truth for every hardcoded value shown across both the
@@ -15,9 +16,9 @@ class DemoData
     {
         return [
             'id' => 1,
-            'first_name' => 'Sarah',
-            'last_name' => 'Bennett',
-            'email' => 'sarah.bennett@example.com',
+            'first_name' => 'Patient',
+            'last_name' => 'Two',
+            'email' => 'patient.two.ch@example.com',
             'dob' => '14/03/1991',
             'contact_number' => '07123 456789',
             'is_nhs_patient' => true,
@@ -31,7 +32,7 @@ class DemoData
     {
         return [
             'id' => 1,
-            'name' => 'Wellcare Pharmacy - High Street',
+            'name' => 'Champion Pharmacy - High Street',
             'phone' => '020 7946 0958',
             'address' => '24 High Street, Kensington, London',
             'postcode' => 'W8 4RT',
@@ -41,12 +42,12 @@ class DemoData
             'pmr_type' => 'Cegedim (Nexphase)',
             'city' => 'London',
             'country' => 'United Kingdom',
-            'review_link' => 'https://google.com/reviews/wellcare-high-street',
+            'review_link' => 'https://google.com/reviews/champion-high-street',
             'allow_video_appointment' => true,
             'show_on_website' => true,
             'chat_status' => 'real_time_response',
             'chat_text_limit' => 140,
-            'welcome_message' => "Welcome to Wellcare Pharmacy! We're here to help with your prescriptions, appointments and any health questions.",
+            'welcome_message' => "Welcome to Champion Pharmacy! We're here to help with your prescriptions, appointments and any health questions.",
             'hours' => [
                 ['day' => 'Monday', 'open' => '09:00', 'close' => '18:00'],
                 ['day' => 'Tuesday', 'open' => '09:00', 'close' => '18:00'],
@@ -155,7 +156,7 @@ class DemoData
             [
                 'booking_id' => 'BK-10231',
                 'service' => 'Weight Management Service',
-                'pharmacy' => 'Wellcare Pharmacy - High Street',
+                'pharmacy' => 'Champion Pharmacy - High Street',
                 'type' => 'Video Call',
                 'date' => '02 Oct 2026',
                 'slot' => '10:30 AM',
@@ -172,7 +173,7 @@ class DemoData
             [
                 'booking_id' => 'BK-10198',
                 'service' => 'NHS Flu Vaccination',
-                'pharmacy' => 'Wellcare Pharmacy - High Street',
+                'pharmacy' => 'Champion Pharmacy - High Street',
                 'type' => 'In Pharmacy',
                 'date' => '05 Oct 2026',
                 'slot' => '02:00 PM',
@@ -189,7 +190,7 @@ class DemoData
             [
                 'booking_id' => 'BK-09876',
                 'service' => 'Blood Pressure Check',
-                'pharmacy' => 'Wellcare Pharmacy - High Street',
+                'pharmacy' => 'Champion Pharmacy - High Street',
                 'type' => 'In Pharmacy',
                 'date' => '18 Sep 2026',
                 'slot' => '11:15 AM',
@@ -206,7 +207,7 @@ class DemoData
             [
                 'booking_id' => 'BK-09654',
                 'service' => 'Travel Health Clinic',
-                'pharmacy' => 'Wellcare Pharmacy - High Street',
+                'pharmacy' => 'Champion Pharmacy - High Street',
                 'type' => 'In Pharmacy',
                 'date' => '02 Sep 2026',
                 'slot' => '09:30 AM',
@@ -223,7 +224,7 @@ class DemoData
             [
                 'booking_id' => 'BK-09410',
                 'service' => 'Pharmacy First - Sore Throat',
-                'pharmacy' => 'Wellcare Pharmacy - High Street',
+                'pharmacy' => 'Champion Pharmacy - High Street',
                 'type' => 'Video Call',
                 'date' => '20 Aug 2026',
                 'slot' => '04:45 PM',
@@ -283,7 +284,7 @@ class DemoData
             'enabled' => true,
             'mode' => 'multi',
             'messages' => [
-                ['id' => 1, 'from' => 'pharmacy', 'text' => 'Hi Sarah, your NHS flu vaccination is confirmed for 5 Oct at 2:00 PM.', 'time' => '09:12 AM', 'date' => '24 Sep 2026'],
+                ['id' => 1, 'from' => 'pharmacy', 'text' => 'Hi Patient Two, your NHS flu vaccination is confirmed for 5 Oct at 2:00 PM.', 'time' => '09:12 AM', 'date' => '24 Sep 2026'],
                 ['id' => 2, 'from' => 'patient', 'text' => 'Thank you! Do I need to bring anything with me?', 'time' => '09:15 AM', 'date' => '24 Sep 2026'],
                 ['id' => 3, 'from' => 'pharmacy', 'text' => 'Just yourself - no paperwork needed. See you then!', 'time' => '09:16 AM', 'date' => '24 Sep 2026'],
                 ['id' => 4, 'from' => 'pharmacy', 'text' => 'Your video consultation with the pharmacist is ready to join.', 'time' => '10:25 AM', 'date' => '02 Oct 2026', 'meeting_link' => 'https://meet.appandtap.example/room/bk-10231'],
@@ -307,11 +308,11 @@ class DemoData
             [
                 'date' => '20 Aug 2026',
                 'condition' => 'Sore Throat',
-                'pharmacy' => 'Wellcare Pharmacy - High Street',
+                'pharmacy' => 'Champion Pharmacy - High Street',
                 'status' => 'Dispensed',
                 'payment_status' => 'N/A',
                 'summary' => [
-                    'Patient Details' => 'Sarah Bennett, DOB 14/03/1991',
+                    'Patient Details' => 'Patient Two, DOB 14/03/1991',
                     'Appointment Details' => '20 Aug 2026, 04:45 PM, Video Call',
                     'Consultation Details' => 'Pharmacy First - Sore Throat assessment',
                     'Clinician Decision' => 'Supplied - Phenoxymethylpenicillin 250mg',
@@ -330,7 +331,7 @@ class DemoData
     public static function staffGroupOwner(): array
     {
         return [
-            'name' => 'Wellcare Healthcare Group',
+            'name' => 'Champion Healthcare Group',
             'site_code' => 'G-0001',
             'color' => null,
             'logo' => '/assets/web/images/appntap-logo-big-coloured.svg',
@@ -340,9 +341,12 @@ class DemoData
     public static function staffPharmacies(): array
     {
         return [
-            ['id' => 1, 'name' => 'Wellcare Pharmacy - High Street', 'site_code' => 'P-0006', 'initials' => 'WH', 'email' => 'highstreet@wellcare.example', 'phone' => '020 7946 0958', 'address' => '24 High Street, Kensington, London W8 4RT', 'active' => true, 'patients' => 96, 'awaiting' => 2],
-            ['id' => 2, 'name' => 'Wellcare Pharmacy - Riverside', 'site_code' => 'P-0007', 'initials' => 'WR', 'email' => 'riverside@wellcare.example', 'phone' => '020 7946 0412', 'address' => '8 Wharf Lane, London SE1 9PQ', 'active' => true, 'patients' => 58, 'awaiting' => 1],
-            ['id' => 3, 'name' => 'Wellcare Pharmacy - Northgate', 'site_code' => 'P-0009', 'initials' => 'WN', 'email' => 'northgate@wellcare.example', 'phone' => '020 7946 0733', 'address' => '51 Northgate Road, London N14 5RT', 'active' => false, 'patients' => 23, 'awaiting' => 0],
+            ['id' => 1, 'name' => 'Champion Pharmacy - High Street', 'site_code' => 'P-0006', 'initials' => 'CH', 'email' => 'highstreet@champion.example', 'phone' => '020 7946 0958', 'address' => '24 High Street, Kensington, London W8 4RT', 'active' => true, 'patients' => 96, 'awaiting' => 2],
+            ['id' => 2, 'name' => 'Champion Pharmacy - Riverside', 'site_code' => 'P-0007', 'initials' => 'CR', 'email' => 'riverside@champion.example', 'phone' => '020 7946 0412', 'address' => '8 Wharf Lane, London SE1 9PQ', 'active' => true, 'patients' => 58, 'awaiting' => 1],
+            ['id' => 3, 'name' => 'Champion Pharmacy - Northgate', 'site_code' => 'P-0009', 'initials' => 'CN', 'email' => 'northgate@champion.example', 'phone' => '020 7946 0733', 'address' => '51 Northgate Road, London N14 5RT', 'active' => false, 'patients' => 23, 'awaiting' => 0],
+            // The group's IP (Independent Prescriber) pharmacy: it takes the
+            // IP consultation requests of the pharmacies above (see Ip).
+            ['id' => 4, 'name' => 'Champion IP Pharmacy', 'site_code' => 'P-0032', 'initials' => 'CI', 'email' => 'ip@champion.example', 'phone' => '020 7946 0390', 'address' => '2 Marylebone High Street, London W1U 4NE', 'active' => true, 'patients' => 28, 'awaiting' => 0, 'is_ip' => true],
         ];
     }
 
@@ -354,11 +358,11 @@ class DemoData
     public static function staffNotifications(): array
     {
         return [
-            ['patient_id' => 1, 'pharmacy_id' => 1, 'patient' => 'Emily Carter', 'message' => 'Your repeat prescription is ready to collect.', 'type' => 'sent', 'datetime' => '28-09-2026 09:14:22', 'is_read' => true],
-            ['patient_id' => 6, 'pharmacy_id' => 1, 'patient' => 'Priya Shah', 'message' => 'Can I move my flu jab to Thursday afternoon?', 'type' => 'received', 'datetime' => '27-09-2026 16:40:05', 'is_read' => false],
-            ['patient_id' => 3, 'pharmacy_id' => 1, 'patient' => 'Sarah Bennett', 'message' => 'Your video consultation link is now active.', 'type' => 'sent', 'datetime' => '27-09-2026 10:25:41', 'is_read' => true],
-            ['patient_id' => 1, 'pharmacy_id' => 1, 'patient' => 'Emily Carter', 'message' => 'Thank you, I received the medication today.', 'type' => 'received', 'datetime' => '26-09-2026 13:02:17', 'is_read' => true],
-            ['patient_id' => 7, 'pharmacy_id' => 2, 'patient' => 'Daniel Hughes', 'message' => 'Reminder: blood pressure check on 2 Oct.', 'type' => 'sent', 'datetime' => '25-09-2026 08:30:00', 'is_read' => false],
+            ['patient_id' => 1, 'pharmacy_id' => 1, 'patient' => 'Patient One', 'message' => 'Your repeat prescription is ready to collect.', 'type' => 'sent', 'datetime' => '28-09-2026 09:14:22', 'is_read' => true],
+            ['patient_id' => 6, 'pharmacy_id' => 1, 'patient' => 'Patient Five', 'message' => 'Can I move my flu jab to Thursday afternoon?', 'type' => 'received', 'datetime' => '27-09-2026 16:40:05', 'is_read' => false],
+            ['patient_id' => 3, 'pharmacy_id' => 1, 'patient' => 'Patient Two', 'message' => 'Your video consultation link is now active.', 'type' => 'sent', 'datetime' => '27-09-2026 10:25:41', 'is_read' => true],
+            ['patient_id' => 1, 'pharmacy_id' => 1, 'patient' => 'Patient One', 'message' => 'Thank you, I received the medication today.', 'type' => 'received', 'datetime' => '26-09-2026 13:02:17', 'is_read' => true],
+            ['patient_id' => 7, 'pharmacy_id' => 2, 'patient' => 'Patient Two', 'message' => 'Reminder: blood pressure check on 2 Oct.', 'type' => 'sent', 'datetime' => '25-09-2026 08:30:00', 'is_read' => false],
         ];
     }
 
@@ -375,10 +379,10 @@ class DemoData
             'rx_orders' => [34, 41, 38, 45, 52, 49, 57, 61, 58],
             'service_bookings' => [12, 18, 22, 19, 27, 31, 29, 35, 33],
             'patients_not_ordered' => [
-                ['name' => 'Michael Osei', 'days' => 64, 'nhs_number' => '485 777 4410', 'dob' => '09/05/1963', 'address' => '3 Church Lane', 'last_order' => '25/07/2026'],
-                ['name' => 'Olivia Grant', 'days' => 47, 'nhs_number' => '485 777 9988', 'dob' => '28/07/1979', 'address' => '45 Kensington Road', 'last_order' => '11/08/2026'],
-                ['name' => 'James Whitfield', 'days' => 39, 'nhs_number' => '485 777 2073', 'dob' => '02/11/1985', 'address' => '8 Palace Gardens', 'last_order' => '19/08/2026'],
-                ['name' => 'Priya Shah', 'days' => 33, 'nhs_number' => '485 777 6621', 'dob' => '17/01/1994', 'address' => '19 Earls Court Road', 'last_order' => '25/08/2026'],
+                ['name' => 'Patient Three', 'days' => 64, 'nhs_number' => '485 777 4410', 'dob' => '09/05/1963', 'address' => '3 Church Lane', 'last_order' => '25/07/2026'],
+                ['name' => 'Patient Four', 'days' => 47, 'nhs_number' => '485 777 9988', 'dob' => '28/07/1979', 'address' => '45 Kensington Road', 'last_order' => '11/08/2026'],
+                ['name' => 'Patient One', 'days' => 39, 'nhs_number' => '485 777 2073', 'dob' => '02/11/1985', 'address' => '8 Palace Gardens', 'last_order' => '19/08/2026'],
+                ['name' => 'Patient Five', 'days' => 33, 'nhs_number' => '485 777 6621', 'dob' => '17/01/1994', 'address' => '19 Earls Court Road', 'last_order' => '25/08/2026'],
             ],
             'top_services' => [
                 ['label' => 'NHS Flu Vaccination', 'total' => 142, 'color' => '#0070D5'],
@@ -411,7 +415,7 @@ class DemoData
     {
         $patients = [
             [
-                'id' => 1, 'first_name' => 'Emily', 'last_name' => 'Carter', 'dob' => '14/03/1991', 'email' => 'emily.carter@example.com', 'contact_number' => '07234 567890',
+                'id' => 1, 'first_name' => 'Patient', 'last_name' => 'One', 'gender' => 'Female', 'dob' => '14/03/1991', 'email' => 'patient.one.ch@example.com', 'contact_number' => '07234 567890',
                 'address_line_1' => '12 Bridge Street', 'postcode' => 'W8 5RF', 'nhs_number' => '485 777 3456', 'user_type' => 'NHS', 'status' => 'active', 'pharmacy_id' => 1, 'created_at' => '2026-01-12',
                 'notes' => 'Prefers collection after 5pm. Allergic to penicillin.',
                 'repeat_meds' => [
@@ -420,17 +424,17 @@ class DemoData
                 ],
                 'chat' => [
                     ['from' => 'patient', 'text' => 'Hi, is my Metformin ready to collect yet?', 'time' => '08:52'],
-                    ['from' => 'pharmacy', 'text' => 'Hi Emily, yes - your repeat prescription is ready to collect.', 'time' => '09:14'],
+                    ['from' => 'pharmacy', 'text' => 'Hi Patient One, yes - your repeat prescription is ready to collect.', 'time' => '09:14'],
                     ['from' => 'patient', 'text' => 'Thank you, I received the medication today.', 'time' => '13:02'],
                 ],
             ],
             [
-                'id' => 2, 'first_name' => 'James', 'last_name' => 'Whitfield', 'dob' => '02/11/1985', 'email' => 'james.whitfield@example.com', 'contact_number' => '07345 678901',
+                'id' => 2, 'first_name' => 'Patient', 'last_name' => 'One', 'gender' => 'Male', 'dob' => '02/11/1985', 'email' => 'patient.one.cr@example.com', 'contact_number' => '07345 678901',
                 'address_line_1' => '8 Palace Gardens', 'postcode' => 'W8 4RU', 'nhs_number' => null, 'user_type' => 'Private', 'status' => 'active', 'pharmacy_id' => 2, 'created_at' => '2026-02-03', 'is_guest' => true,
                 'notes' => '', 'repeat_meds' => [], 'chat' => [],
             ],
             [
-                'id' => 3, 'first_name' => 'Sarah', 'last_name' => 'Bennett', 'dob' => '22/08/1988', 'email' => 'sarah.bennett@example.com', 'contact_number' => '07123 456789',
+                'id' => 3, 'first_name' => 'Patient', 'last_name' => 'Two', 'gender' => 'Female', 'dob' => '22/08/1988', 'email' => 'patient.two.ch@example.com', 'contact_number' => '07123 456789',
                 'address_line_1' => '24 High Street', 'postcode' => 'W8 4RT', 'nhs_number' => '485 777 1122', 'user_type' => 'NHS', 'status' => 'active', 'pharmacy_id' => 1, 'created_at' => '2026-02-20',
                 'notes' => '',
                 'repeat_meds' => [
@@ -442,29 +446,29 @@ class DemoData
                 ],
             ],
             [
-                'id' => 4, 'first_name' => 'Michael', 'last_name' => 'Osei', 'dob' => '09/05/1963', 'email' => 'michael.osei@example.com', 'contact_number' => '07456 789012',
+                'id' => 4, 'first_name' => 'Patient', 'last_name' => 'Three', 'gender' => 'Male', 'dob' => '09/05/1963', 'email' => 'patient.three.ch@example.com', 'contact_number' => '07456 789012',
                 'address_line_1' => '3 Church Lane', 'postcode' => 'W8 6TY', 'nhs_number' => null, 'user_type' => 'Private', 'status' => 'pending', 'pharmacy_id' => 1, 'created_at' => '2026-09-18',
                 'notes' => '', 'repeat_meds' => [], 'chat' => [],
             ],
             [
-                'id' => 5, 'first_name' => 'Olivia', 'last_name' => 'Grant', 'dob' => '28/07/1979', 'email' => 'olivia.grant@example.com', 'contact_number' => '07567 890123',
+                'id' => 5, 'first_name' => 'Patient', 'last_name' => 'Four', 'gender' => 'Female', 'dob' => '28/07/1979', 'email' => 'patient.four.ch@example.com', 'contact_number' => '07567 890123',
                 'address_line_1' => '45 Kensington Road', 'postcode' => 'W8 5TN', 'nhs_number' => '485 777 9988', 'user_type' => 'NHS', 'status' => 'pending', 'pharmacy_id' => 1, 'created_at' => '2026-09-21',
                 'notes' => '', 'repeat_meds' => [], 'chat' => [],
             ],
             [
-                'id' => 6, 'first_name' => 'Priya', 'last_name' => 'Shah', 'dob' => '17/01/1994', 'email' => 'priya.shah@example.com', 'contact_number' => '07678 901234',
+                'id' => 6, 'first_name' => 'Patient', 'last_name' => 'Five', 'gender' => 'Female', 'dob' => '17/01/1994', 'email' => 'patient.five.ch@example.com', 'contact_number' => '07678 901234',
                 'address_line_1' => '19 Earls Court Road', 'postcode' => 'W8 6EB', 'nhs_number' => '485 777 6621', 'user_type' => 'NHS', 'status' => 'active', 'pharmacy_id' => 1, 'created_at' => '2026-09-12',
                 'notes' => '',
                 'repeat_meds' => [
                     ['medicine' => 'Sertraline 50mg Tablets', 'quantity' => 28, 'last_issued' => '25/08/2026', 'dose' => 'One tablet in the morning', 'requested' => null],
                 ],
                 'chat' => [
-                    ['from' => 'pharmacy', 'text' => 'Hi Priya, your flu vaccination is booked for Tuesday at 11:00.', 'time' => '15:58'],
+                    ['from' => 'pharmacy', 'text' => 'Hi Patient Five, your flu vaccination is booked for Tuesday at 11:00.', 'time' => '15:58'],
                     ['from' => 'patient', 'text' => 'Can I move my flu jab to Thursday afternoon?', 'time' => '16:40'],
                 ],
             ],
             [
-                'id' => 7, 'first_name' => 'Daniel', 'last_name' => 'Hughes', 'dob' => '30/10/1971', 'email' => 'daniel.hughes@example.com', 'contact_number' => '07789 012345',
+                'id' => 7, 'first_name' => 'Patient', 'last_name' => 'Two', 'gender' => 'Male', 'dob' => '30/10/1971', 'email' => 'patient.two.cr@example.com', 'contact_number' => '07789 012345',
                 'address_line_1' => '2 Wharf Lane', 'postcode' => 'SE1 9PQ', 'nhs_number' => '485 777 5307', 'user_type' => 'NHS', 'status' => 'active', 'pharmacy_id' => 2, 'created_at' => '2026-04-08',
                 'notes' => '',
                 'repeat_meds' => [
@@ -475,7 +479,7 @@ class DemoData
                 ],
             ],
             [
-                'id' => 8, 'first_name' => 'Thomas', 'last_name' => 'Reed', 'dob' => '05/06/1982', 'email' => 'thomas.reed@example.com', 'contact_number' => '07812 345670',
+                'id' => 8, 'first_name' => 'Patient', 'last_name' => 'Six', 'gender' => 'Male', 'dob' => '05/06/1982', 'email' => 'patient.six.ch@example.com', 'contact_number' => '07812 345670',
                 'address_line_1' => '7 Abingdon Road', 'postcode' => 'W8 6AH', 'nhs_number' => '485 777 8142', 'user_type' => 'NHS', 'status' => 'active', 'pharmacy_id' => 1, 'created_at' => '2026-03-05',
                 'notes' => '',
                 'repeat_meds' => [
@@ -484,22 +488,22 @@ class DemoData
                 'chat' => [],
             ],
             [
-                'id' => 9, 'first_name' => 'Aisha', 'last_name' => 'Rahman', 'dob' => '19/12/1990', 'email' => 'aisha.rahman@example.com', 'contact_number' => '07923 456781',
+                'id' => 9, 'first_name' => 'Patient', 'last_name' => 'Seven', 'gender' => 'Female', 'dob' => '19/12/1990', 'email' => 'patient.seven.ch@example.com', 'contact_number' => '07923 456781',
                 'address_line_1' => '31 Phillimore Gardens', 'postcode' => 'W8 7QG', 'nhs_number' => '485 777 2659', 'user_type' => 'NHS', 'status' => 'active', 'pharmacy_id' => 1, 'created_at' => '2026-04-17',
                 'notes' => '', 'repeat_meds' => [], 'chat' => [],
             ],
             [
-                'id' => 10, 'first_name' => 'George', 'last_name' => 'Mitchell', 'dob' => '11/04/1958', 'email' => 'george.mitchell@example.com', 'contact_number' => '07534 567892',
+                'id' => 10, 'first_name' => 'Patient', 'last_name' => 'Eight', 'gender' => 'Male', 'dob' => '11/04/1958', 'email' => 'patient.eight.ch@example.com', 'contact_number' => '07534 567892',
                 'address_line_1' => '16 Stratford Road', 'postcode' => 'W8 6QD', 'nhs_number' => null, 'user_type' => 'Private', 'status' => 'active', 'pharmacy_id' => 1, 'created_at' => '2026-05-29',
                 'notes' => '', 'repeat_meds' => [], 'chat' => [],
             ],
             [
-                'id' => 11, 'first_name' => 'Chloe', 'last_name' => 'Evans', 'dob' => '03/09/2001', 'email' => 'chloe.evans@example.com', 'contact_number' => '07645 678903',
+                'id' => 11, 'first_name' => 'Patient', 'last_name' => 'Nine', 'gender' => 'Female', 'dob' => '03/09/2001', 'email' => 'patient.nine.ch@example.com', 'contact_number' => '07645 678903',
                 'address_line_1' => '9 Scarsdale Villas', 'postcode' => 'W8 6PT', 'nhs_number' => null, 'user_type' => 'Private', 'status' => 'active', 'pharmacy_id' => 1, 'created_at' => '2026-07-02', 'is_guest' => true,
                 'notes' => '', 'repeat_meds' => [], 'chat' => [],
             ],
             [
-                'id' => 12, 'first_name' => 'Hannah', 'last_name' => 'Brooks', 'dob' => '25/02/1976', 'email' => 'hannah.brooks@example.com', 'contact_number' => '07756 789014',
+                'id' => 12, 'first_name' => 'Patient', 'last_name' => 'Ten', 'gender' => 'Female', 'dob' => '25/02/1976', 'email' => 'patient.ten.ch@example.com', 'contact_number' => '07756 789014',
                 'address_line_1' => '52 Earls Court Road', 'postcode' => 'W8 6EJ', 'nhs_number' => '485 777 4038', 'user_type' => 'NHS', 'status' => 'active', 'pharmacy_id' => 1, 'created_at' => '2026-08-14',
                 'notes' => '',
                 'repeat_meds' => [
@@ -508,24 +512,24 @@ class DemoData
                 'chat' => [],
             ],
             [
-                'id' => 13, 'first_name' => 'Ryan', 'last_name' => 'Walsh', 'dob' => '14/07/1987', 'email' => 'ryan.walsh@example.com', 'contact_number' => '07867 890125',
+                'id' => 13, 'first_name' => 'Patient', 'last_name' => 'Three', 'gender' => 'Male', 'dob' => '14/07/1987', 'email' => 'patient.three.cr@example.com', 'contact_number' => '07867 890125',
                 'address_line_1' => '14 Tooley Street', 'postcode' => 'SE1 2TF', 'nhs_number' => '485 777 6190', 'user_type' => 'NHS', 'status' => 'active', 'pharmacy_id' => 2, 'created_at' => '2026-05-11',
                 'notes' => '', 'repeat_meds' => [], 'chat' => [],
             ],
             [
-                'id' => 14, 'first_name' => 'Megan', 'last_name' => 'Lloyd', 'dob' => '08/01/1995', 'email' => 'megan.lloyd@example.com', 'contact_number' => '07978 901236',
+                'id' => 14, 'first_name' => 'Patient', 'last_name' => 'Four', 'gender' => 'Female', 'dob' => '08/01/1995', 'email' => 'patient.four.cr@example.com', 'contact_number' => '07978 901236',
                 'address_line_1' => '5 Bermondsey Street', 'postcode' => 'SE1 3UW', 'nhs_number' => null, 'user_type' => 'Private', 'status' => 'pending', 'pharmacy_id' => 2, 'created_at' => '2026-09-24',
                 'notes' => '', 'repeat_meds' => [], 'chat' => [],
             ],
             [
-                'id' => 15, 'first_name' => 'Arjun', 'last_name' => 'Patel', 'dob' => '21/10/1968', 'email' => 'arjun.patel@example.com', 'contact_number' => '07489 012347',
+                'id' => 15, 'first_name' => 'Patient', 'last_name' => 'Five', 'gender' => 'Male', 'dob' => '21/10/1968', 'email' => 'patient.five.cr@example.com', 'contact_number' => '07489 012347',
                 'address_line_1' => '40 Southwark Street', 'postcode' => 'SE1 1UN', 'nhs_number' => '485 777 3724', 'user_type' => 'NHS', 'status' => 'active', 'pharmacy_id' => 2, 'created_at' => '2026-06-30',
                 'notes' => '', 'repeat_meds' => [], 'chat' => [],
             ],
         ];
 
         // Upstream's patient queries all orderBy('created_at', 'DESC').
-        return collect([...session('created_patients', []), ...$patients, ...self::rosterPatients($patients)])->sortByDesc('created_at')->values()->all();
+        return collect([...session('created_patients', []), ...self::numberWithinPharmacy([...$patients, ...self::rosterPatients($patients)])])->sortByDesc('created_at')->values()->all();
     }
 
     /**
@@ -551,6 +555,38 @@ class DemoData
     }
 
     /**
+     * Names each pharmacy's patients "Patient One", "Patient Two", ... in
+     * sign-up order, so every list starts at One and no name reads like a
+     * real person. Emails carry the pharmacy's initials to stay unique.
+     */
+    private static function numberWithinPharmacy(array $patients): Collection
+    {
+        $initials = collect(self::staffPharmacies())->pluck('initials', 'id');
+
+        return collect($patients)->sortBy('id')->groupBy('pharmacy_id')->flatMap(fn ($group, $pharmacyId) => $group->values()->map(function (array $patient, int $i) use ($initials, $pharmacyId) {
+            $number = self::numberInWords($i + 1);
+
+            return ['first_name' => 'Patient', 'last_name' => $number, 'email' => 'patient.'.str_replace(' ', '-', strtolower($number)).'.'.strtolower($initials[$pharmacyId]).'@example.com'] + $patient;
+        }));
+    }
+
+    /**
+     * 42 -> "Forty Two": demo patients are named "Patient <number>" so none
+     * of them reads like a real person.
+     */
+    public static function numberInWords(int $number): string
+    {
+        $ones = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+        $tens = [2 => 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+        return match (true) {
+            $number < 20 => $ones[$number],
+            $number < 100 => $tens[intdiv($number, 10)].($number % 10 ? ' '.$ones[$number % 10] : ''),
+            default => $ones[intdiv($number, 100)].' Hundred'.($number % 100 ? ' '.self::numberInWords($number % 100) : ''),
+        };
+    }
+
+    /**
      * Older, approved sign-ups that pad each active pharmacy out to the
      * roster size staffPharmacies() reports, so the lists paginate as they do
      * upstream. Deterministic, and all dated before the hand-written patients.
@@ -558,10 +594,12 @@ class DemoData
     private static function rosterPatients(array $existing): array
     {
         $firstNames = ['Adam', 'Alice', 'Amelia', 'Ben', 'Charlotte', 'Connor', 'Deborah', 'Edward', 'Eleanor', 'Fatima', 'Freya', 'Graham', 'Harriet', 'Isaac', 'Jack', 'Jasmine', 'Kate', 'Liam', 'Lucy', 'Mohammed', 'Nadia', 'Nathan', 'Patrick', 'Rachel', 'Rosie', 'Samuel', 'Sanjay', 'Tariq', 'Victoria', 'William'];
+        $femaleNames = ['Alice', 'Amelia', 'Charlotte', 'Deborah', 'Eleanor', 'Fatima', 'Freya', 'Harriet', 'Jasmine', 'Kate', 'Lucy', 'Nadia', 'Rachel', 'Rosie', 'Victoria'];
         $lastNames = ['Ahmed', 'Allen', 'Baker', 'Clarke', 'Cooper', 'Davies', 'Edwards', 'Fletcher', 'Green', 'Hall', 'Harris', 'Hussain', 'Jackson', 'Khan', 'King', 'Lewis', 'Marshall', 'Morgan', 'Murphy', 'Nolan', 'Okafor', 'Parker', 'Price', 'Roberts', 'Scott', 'Singh', 'Taylor', 'Thompson', 'Ward', 'Wright'];
         $areas = [
             1 => ['postcode' => 'W8', 'streets' => ['Kensington Church Street', 'Holland Park Avenue', 'Argyll Road', 'Campden Hill Road', 'Edwardes Square', 'Marloes Road', 'Pembroke Road', 'Allen Street', 'Victoria Road', 'Lexham Gardens']],
             2 => ['postcode' => 'SE1', 'streets' => ['Borough High Street', 'Union Street', 'Great Suffolk Street', 'Long Lane', 'Snowsfields', 'Weston Street', 'Crucifix Lane', 'Druid Street', 'Lant Street', 'Tabard Street']],
+            4 => ['postcode' => 'W1U', 'streets' => ['Marylebone High Street', 'Paddington Street', 'George Street', 'Baker Street', 'Dorset Street', 'Chiltern Street', 'Blandford Street', 'Thayer Street', 'Wigmore Street', 'Crawford Street']],
         ];
         $letters = 'ABDEFGHJLNPQRSTUWXY';
 
@@ -589,10 +627,11 @@ class DemoData
 
                 $isNhs = $n % 4 !== 3;
                 $k = $n + 11;
+                $number = self::numberInWords(++$id);
                 $roster[] = [
-                    'id' => ++$id, 'first_name' => $first, 'last_name' => $last,
+                    'id' => $id, 'first_name' => 'Patient', 'last_name' => $number, 'gender' => in_array($first, $femaleNames, true) ? 'Female' : 'Male',
                     'dob' => sprintf('%02d/%02d/%d', ($k * 7) % 28 + 1, ($k * 5) % 12 + 1, 1945 + ($k * 13) % 60),
-                    'email' => strtolower("$first.$last").'@example.com',
+                    'email' => 'patient.'.str_replace(' ', '-', strtolower($number)).'@example.com',
                     'contact_number' => sprintf('07%03d %06d', 100 + ($k * 37) % 900, ($k * 7919) % 1000000),
                     'address_line_1' => (($k * 3) % 90 + 1).' '.$area['streets'][$k % count($area['streets'])],
                     'postcode' => sprintf('%s %d%s%s', $area['postcode'], $k % 9 + 1, $letters[$k % 19], $letters[($k * 5) % 19]),
@@ -612,36 +651,36 @@ class DemoData
     {
         return [
             [
-                'id' => 1, 'appointment_no' => 'APT-240926-0012', 'patient_id' => 1, 'patient' => 'Emily Carter', 'email' => 'emily.carter@example.com',
-                'pharmacy' => 'Wellcare Pharmacy - High Street', 'nhs_number' => '485 777 3456', 'dob' => '14/03/1991',
+                'id' => 1, 'appointment_no' => 'APT-240926-0012', 'patient_id' => 1, 'patient' => 'Patient One', 'email' => 'patient.one.ch@example.com',
+                'pharmacy' => 'Champion Pharmacy - High Street', 'nhs_number' => '485 777 3456', 'dob' => '14/03/1991',
                 'service' => 'Pharmacist Consultation', 'date' => '29/09/2026', 'time' => '09:30 AM', 'appointment_type' => 'Video Call', 'amount' => 25,
                 'requested_on' => '24/09/2026 09:12 AM', 'status' => 'Approved', 'payment_status' => 'Paid',
                 'is_video' => true, 'is_meeting_active' => true,
             ],
             [
-                'id' => 2, 'appointment_no' => 'APT-230926-0009', 'patient_id' => 2, 'patient' => 'James Whitfield', 'email' => 'james.whitfield@example.com',
-                'pharmacy' => 'Wellcare Pharmacy - Riverside', 'nhs_number' => null, 'dob' => '02/11/1985',
+                'id' => 2, 'appointment_no' => 'APT-230926-0009', 'patient_id' => 2, 'patient' => 'Patient One', 'email' => 'patient.one.cr@example.com',
+                'pharmacy' => 'Champion Pharmacy - Riverside', 'nhs_number' => null, 'dob' => '02/11/1985',
                 'service' => 'NHS Flu Vaccination', 'date' => '29/09/2026', 'time' => '11:00 AM', 'appointment_type' => 'In Pharmacy', 'amount' => 0,
                 'requested_on' => '23/09/2026 02:05 PM', 'status' => 'Pending Approval', 'payment_status' => 'N/A',
                 'is_video' => false, 'is_meeting_active' => false,
             ],
             [
-                'id' => 3, 'appointment_no' => 'APT-220926-0004', 'patient_id' => 3, 'patient' => 'Sarah Bennett', 'email' => 'sarah.bennett@example.com',
-                'pharmacy' => 'Wellcare Pharmacy - High Street', 'nhs_number' => '485 777 1122', 'dob' => '22/08/1988',
+                'id' => 3, 'appointment_no' => 'APT-220926-0004', 'patient_id' => 3, 'patient' => 'Patient Two', 'email' => 'patient.two.ch@example.com',
+                'pharmacy' => 'Champion Pharmacy - High Street', 'nhs_number' => '485 777 1122', 'dob' => '22/08/1988',
                 'service' => 'Pharmacist Consultation', 'date' => '30/09/2026', 'time' => '02:00 PM', 'appointment_type' => 'Video Call', 'amount' => 25,
                 'requested_on' => '22/09/2026 08:40 AM', 'status' => 'Approved', 'payment_status' => 'Paid',
                 'is_video' => true, 'is_meeting_active' => false,
             ],
             [
-                'id' => 4, 'appointment_no' => 'APT-200926-0021', 'patient_id' => 5, 'patient' => 'Olivia Grant', 'email' => 'olivia.grant@example.com',
-                'pharmacy' => 'Wellcare Pharmacy - High Street', 'nhs_number' => '485 777 9988', 'dob' => '28/07/1979',
+                'id' => 4, 'appointment_no' => 'APT-200926-0021', 'patient_id' => 5, 'patient' => 'Patient Four', 'email' => 'patient.four.ch@example.com',
+                'pharmacy' => 'Champion Pharmacy - High Street', 'nhs_number' => '485 777 9988', 'dob' => '28/07/1979',
                 'service' => 'Travel Health Clinic', 'date' => '01/10/2026', 'time' => '10:15 AM', 'appointment_type' => 'In Pharmacy', 'amount' => 45,
                 'requested_on' => '20/09/2026 04:22 PM', 'status' => 'Cancelled', 'payment_status' => 'Refunded',
                 'is_video' => false, 'is_meeting_active' => false,
             ],
             [
-                'id' => 5, 'appointment_no' => 'APT-190926-0017', 'patient_id' => 4, 'patient' => 'Michael Osei', 'email' => 'michael.osei@example.com',
-                'pharmacy' => 'Wellcare Pharmacy - Riverside', 'nhs_number' => null, 'dob' => '09/05/1963',
+                'id' => 5, 'appointment_no' => 'APT-190926-0017', 'patient_id' => 4, 'patient' => 'Patient Three', 'email' => 'patient.three.ch@example.com',
+                'pharmacy' => 'Champion Pharmacy - Riverside', 'nhs_number' => null, 'dob' => '09/05/1963',
                 'service' => 'Blood Pressure Check', 'date' => '02/10/2026', 'time' => '03:30 PM', 'appointment_type' => 'In Pharmacy', 'amount' => 0,
                 'requested_on' => '19/09/2026 11:03 AM', 'status' => 'Pending Approval', 'payment_status' => 'N/A',
                 'is_video' => false, 'is_meeting_active' => false,
@@ -656,12 +695,12 @@ class DemoData
     public static function staffReorderReminders(): array
     {
         return [
-            ['id' => 1, 'patient' => 'Emily Carter', 'nhs_number' => '485 777 3456', 'dob' => '14/03/1991', 'medicine' => 'Metformin 500mg Tablets', 'order_date' => '28/09/2026', 'repeat_type' => '28 Days', 'is_ordered' => false, 'today' => true],
-            ['id' => 2, 'patient' => 'Sarah Bennett', 'nhs_number' => '485 777 1122', 'dob' => '22/08/1988', 'medicine' => 'Atorvastatin 20mg Tablets', 'order_date' => '28/09/2026', 'repeat_type' => '28 Days', 'is_ordered' => true, 'today' => true],
-            ['id' => 3, 'patient' => 'Priya Shah', 'nhs_number' => '485 777 6621', 'dob' => '17/01/1994', 'medicine' => 'Sertraline 50mg Tablets', 'order_date' => '28/09/2026', 'repeat_type' => 'Monthly', 'is_ordered' => false, 'today' => true],
-            ['id' => 4, 'patient' => 'Daniel Hughes', 'nhs_number' => '485 777 5307', 'dob' => '30/10/1971', 'medicine' => 'Amlodipine 5mg Tablets', 'order_date' => '24/09/2026', 'repeat_type' => '28 Days', 'is_ordered' => false, 'today' => false],
-            ['id' => 5, 'patient' => 'Olivia Grant', 'nhs_number' => '485 777 9988', 'dob' => '28/07/1979', 'medicine' => 'Levothyroxine 50mcg Tablets', 'order_date' => '21/09/2026', 'repeat_type' => '56 Days', 'is_ordered' => false, 'today' => false],
-            ['id' => 6, 'patient' => 'Michael Osei', 'nhs_number' => '485 777 4410', 'dob' => '09/05/1963', 'medicine' => 'Omeprazole 20mg Capsules', 'order_date' => '15/09/2026', 'repeat_type' => 'Monthly', 'is_ordered' => false, 'today' => false],
+            ['id' => 1, 'patient' => 'Patient One', 'nhs_number' => '485 777 3456', 'dob' => '14/03/1991', 'medicine' => 'Metformin 500mg Tablets', 'order_date' => '28/09/2026', 'repeat_type' => '28 Days', 'is_ordered' => false, 'today' => true],
+            ['id' => 2, 'patient' => 'Patient Two', 'nhs_number' => '485 777 1122', 'dob' => '22/08/1988', 'medicine' => 'Atorvastatin 20mg Tablets', 'order_date' => '28/09/2026', 'repeat_type' => '28 Days', 'is_ordered' => true, 'today' => true],
+            ['id' => 3, 'patient' => 'Patient Five', 'nhs_number' => '485 777 6621', 'dob' => '17/01/1994', 'medicine' => 'Sertraline 50mg Tablets', 'order_date' => '28/09/2026', 'repeat_type' => 'Monthly', 'is_ordered' => false, 'today' => true],
+            ['id' => 4, 'patient' => 'Patient Two', 'nhs_number' => '485 777 5307', 'dob' => '30/10/1971', 'medicine' => 'Amlodipine 5mg Tablets', 'order_date' => '24/09/2026', 'repeat_type' => '28 Days', 'is_ordered' => false, 'today' => false],
+            ['id' => 5, 'patient' => 'Patient Four', 'nhs_number' => '485 777 9988', 'dob' => '28/07/1979', 'medicine' => 'Levothyroxine 50mcg Tablets', 'order_date' => '21/09/2026', 'repeat_type' => '56 Days', 'is_ordered' => false, 'today' => false],
+            ['id' => 6, 'patient' => 'Patient Three', 'nhs_number' => '485 777 4410', 'dob' => '09/05/1963', 'medicine' => 'Omeprazole 20mg Capsules', 'order_date' => '15/09/2026', 'repeat_type' => 'Monthly', 'is_ordered' => false, 'today' => false],
         ];
     }
 
@@ -669,10 +708,10 @@ class DemoData
     public static function staffChangedPharmacy(): array
     {
         return [
-            ['name' => 'Thomas Reid', 'nhs_number' => '485 777 8123', 'dob' => '11/04/1958', 'address' => '7 Abingdon Villas', 'date_of_change' => '26/09/2026', 'days' => 2],
-            ['name' => 'Hannah Moore', 'nhs_number' => '485 777 3390', 'dob' => '03/12/1996', 'address' => '31 Phillimore Walk', 'date_of_change' => '21/09/2026', 'days' => 7],
-            ['name' => 'Aisha Rahman', 'nhs_number' => '485 777 6704', 'dob' => '19/06/1983', 'address' => '14 Allen Street', 'date_of_change' => '12/09/2026', 'days' => 16],
-            ['name' => 'George Patel', 'nhs_number' => '485 777 1286', 'dob' => '25/02/1949', 'address' => '60 Stratford Road', 'date_of_change' => '02/09/2026', 'days' => 26],
+            ['name' => 'Patient Sixty One', 'nhs_number' => '485 777 8123', 'dob' => '11/04/1958', 'address' => '7 Abingdon Villas', 'date_of_change' => '26/09/2026', 'days' => 2],
+            ['name' => 'Patient Sixty', 'nhs_number' => '485 777 3390', 'dob' => '03/12/1996', 'address' => '31 Phillimore Walk', 'date_of_change' => '21/09/2026', 'days' => 7],
+            ['name' => 'Patient Seven', 'nhs_number' => '485 777 6704', 'dob' => '19/06/1983', 'address' => '14 Allen Street', 'date_of_change' => '12/09/2026', 'days' => 16],
+            ['name' => 'Patient Fifty Nine', 'nhs_number' => '485 777 1286', 'dob' => '25/02/1949', 'address' => '60 Stratford Road', 'date_of_change' => '02/09/2026', 'days' => 26],
         ];
     }
 
@@ -699,9 +738,9 @@ class DemoData
     {
         return [
             [
-                'id' => 1, 'patient_id' => 6, 'patient' => 'Priya Shah', 'dob' => '17/01/1994', 'email' => 'priya.shah@example.com', 'mobile' => '07678 901234', 'address' => '19 Earls Court Road W8 6EB',
+                'id' => 1, 'patient_id' => 6, 'patient' => 'Patient Five', 'dob' => '17/01/1994', 'email' => 'patient.five.ch@example.com', 'mobile' => '07678 901234', 'address' => '19 Earls Court Road W8 6EB',
                 'request_date' => '24/09/2026 10:42 AM', 'appointment_date' => '27/09/2026 11:30 AM', 'service' => 'Genital Chlamydia Trachomatis',
-                'clinician' => 'Dr. Femi Adeyemi', 'gphc_number' => '2087341', 'clinician_email' => 'f.adeyemi@wellcare.example', 'e_sign' => 'F. Adeyemi',
+                'clinician' => 'Dr. Femi Adeyemi', 'gphc_number' => '2087341', 'clinician_email' => 'f.adeyemi@champion.example', 'e_sign' => 'F. Adeyemi',
                 'status' => 'Requested', 'payment_status' => 'Paid',
                 'questionnaire' => [
                     ['question' => 'Have you been diagnosed with chlamydia in the last 6 weeks?', 'answer' => 'Yes'],
@@ -717,9 +756,9 @@ class DemoData
                 'service_amount' => 30.0, 'paid_amount' => 42.5,
             ],
             [
-                'id' => 2, 'patient_id' => 5, 'patient' => 'Olivia Grant', 'dob' => '28/07/1979', 'email' => 'olivia.grant@example.com', 'mobile' => '07567 890123', 'address' => '45 Kensington Road W8 5TN',
+                'id' => 2, 'patient_id' => 5, 'patient' => 'Patient Four', 'dob' => '28/07/1979', 'email' => 'patient.four.ch@example.com', 'mobile' => '07567 890123', 'address' => '45 Kensington Road W8 5TN',
                 'request_date' => '18/09/2026 09:05 AM', 'appointment_date' => '20/09/2026 02:15 PM', 'service' => 'Pharmacy First - Sore Throat',
-                'clinician' => 'Dr. Femi Adeyemi', 'gphc_number' => '2087341', 'clinician_email' => 'f.adeyemi@wellcare.example', 'e_sign' => 'F. Adeyemi',
+                'clinician' => 'Dr. Femi Adeyemi', 'gphc_number' => '2087341', 'clinician_email' => 'f.adeyemi@champion.example', 'e_sign' => 'F. Adeyemi',
                 'status' => 'Dispensed', 'payment_status' => 'N/A', 'sign_by' => 'Asha Patel', 'pharmacist_gphc' => '2081234', 'follow_up_available' => true,
                 'questionnaire' => [
                     ['question' => 'How long have you had a sore throat?', 'answer' => '3 days'],
@@ -734,9 +773,9 @@ class DemoData
                 'service_amount' => 0.0, 'paid_amount' => 0.0,
             ],
             [
-                'id' => 3, 'patient_id' => 1, 'patient' => 'Emily Carter', 'dob' => '14/03/1991', 'email' => 'emily.carter@example.com', 'mobile' => '07234 567890', 'address' => '12 Bridge Street W8 5RF',
+                'id' => 3, 'patient_id' => 1, 'patient' => 'Patient One', 'dob' => '14/03/1991', 'email' => 'patient.one.ch@example.com', 'mobile' => '07234 567890', 'address' => '12 Bridge Street W8 5RF',
                 'request_date' => '12/09/2026 03:20 PM', 'appointment_date' => '13/09/2026 10:00 AM', 'service' => 'Uncomplicated UTI (Women 16-64)',
-                'clinician' => 'Dr. Femi Adeyemi', 'gphc_number' => '2087341', 'clinician_email' => 'f.adeyemi@wellcare.example', 'e_sign' => 'F. Adeyemi',
+                'clinician' => 'Dr. Femi Adeyemi', 'gphc_number' => '2087341', 'clinician_email' => 'f.adeyemi@champion.example', 'e_sign' => 'F. Adeyemi',
                 'status' => 'Dispense Declined', 'payment_status' => 'N/A',
                 'questionnaire' => [
                     ['question' => 'Do you have a burning sensation when urinating?', 'answer' => 'Yes'],
@@ -756,9 +795,9 @@ class DemoData
     public static function staffOrders(): array
     {
         $orders = [
-            ['patient_id' => 1, 'patient' => 'Emily Carter', 'email' => 'emily.carter@example.com', 'phone' => '07234 567890', 'medicine' => 'Metformin 500mg Tablets (56)', 'date_requested' => '20/09/2026', 'status' => 'Requested'],
-            ['patient_id' => 3, 'patient' => 'Sarah Bennett', 'email' => 'sarah.bennett@example.com', 'phone' => '07123 456789', 'medicine' => 'Atorvastatin 20mg Tablets (28)', 'date_requested' => '12/09/2026', 'status' => 'Issued'],
-            ['patient_id' => 2, 'patient' => 'James Whitfield', 'email' => 'james.whitfield@example.com', 'phone' => '07345 678901', 'medicine' => 'Amoxicillin 500mg Capsules (21)', 'date_requested' => '30/08/2026', 'status' => 'Rejected'],
+            ['patient_id' => 1, 'patient' => 'Patient One', 'email' => 'patient.one.ch@example.com', 'phone' => '07234 567890', 'medicine' => 'Metformin 500mg Tablets (56)', 'date_requested' => '20/09/2026', 'status' => 'Requested'],
+            ['patient_id' => 3, 'patient' => 'Patient Two', 'email' => 'patient.two.ch@example.com', 'phone' => '07123 456789', 'medicine' => 'Atorvastatin 20mg Tablets (28)', 'date_requested' => '12/09/2026', 'status' => 'Issued'],
+            ['patient_id' => 2, 'patient' => 'Patient One', 'email' => 'patient.one.cr@example.com', 'phone' => '07345 678901', 'medicine' => 'Amoxicillin 500mg Capsules (21)', 'date_requested' => '30/08/2026', 'status' => 'Rejected'],
         ];
 
         // More NHS repeat orders per pharmacy: [Requested, Issued, Rejected].
@@ -832,10 +871,10 @@ class DemoData
     public static function staffCalendarAppointments(): array
     {
         $past = [
-            ['id' => 6, 'appointment_no' => 'APT-080926-0003', 'patient_id' => 3, 'patient' => 'Sarah Bennett', 'email' => 'sarah.bennett@example.com', 'pharmacy' => 'Wellcare Pharmacy - High Street', 'nhs_number' => '485 777 1122', 'dob' => '22/08/1988', 'service' => 'NHS Flu Vaccination', 'date' => '08/09/2026', 'time' => '10:00 AM', 'appointment_type' => 'In Pharmacy', 'amount' => 0, 'requested_on' => '02/09/2026 09:20 AM', 'status' => 'Attended', 'payment_status' => 'N/A', 'is_video' => false, 'is_meeting_active' => false],
-            ['id' => 7, 'appointment_no' => 'APT-150926-0011', 'patient_id' => 6, 'patient' => 'Priya Shah', 'email' => 'priya.shah@example.com', 'pharmacy' => 'Wellcare Pharmacy - High Street', 'nhs_number' => '485 777 6621', 'dob' => '17/01/1994', 'service' => 'Weight Management Support', 'date' => '15/09/2026', 'time' => '02:30 PM', 'appointment_type' => 'Video Call', 'amount' => 20, 'requested_on' => '10/09/2026 06:45 PM', 'status' => 'Not Attended', 'payment_status' => 'Paid', 'is_video' => true, 'is_meeting_active' => false],
-            ['id' => 8, 'appointment_no' => 'APT-220926-0015', 'patient_id' => 1, 'patient' => 'Emily Carter', 'email' => 'emily.carter@example.com', 'pharmacy' => 'Wellcare Pharmacy - High Street', 'nhs_number' => '485 777 3456', 'dob' => '14/03/1991', 'service' => 'Blood Pressure Check', 'date' => '22/09/2026', 'time' => '11:15 AM', 'appointment_type' => 'In Pharmacy', 'amount' => 0, 'requested_on' => '18/09/2026 08:05 AM', 'status' => 'Attended', 'payment_status' => 'N/A', 'is_video' => false, 'is_meeting_active' => false],
-            ['id' => 9, 'appointment_no' => 'APT-240926-0019', 'patient_id' => 7, 'patient' => 'Daniel Hughes', 'email' => 'daniel.hughes@example.com', 'pharmacy' => 'Wellcare Pharmacy - Riverside', 'nhs_number' => '485 777 5307', 'dob' => '30/10/1971', 'service' => 'Pharmacy First - Sore Throat', 'date' => '24/09/2026', 'time' => '04:00 PM', 'appointment_type' => 'In Pharmacy', 'amount' => 0, 'requested_on' => '24/09/2026 09:40 AM', 'status' => 'Attended', 'payment_status' => 'N/A', 'is_video' => false, 'is_meeting_active' => false],
+            ['id' => 6, 'appointment_no' => 'APT-080926-0003', 'patient_id' => 3, 'patient' => 'Patient Two', 'email' => 'patient.two.ch@example.com', 'pharmacy' => 'Champion Pharmacy - High Street', 'nhs_number' => '485 777 1122', 'dob' => '22/08/1988', 'service' => 'NHS Flu Vaccination', 'date' => '08/09/2026', 'time' => '10:00 AM', 'appointment_type' => 'In Pharmacy', 'amount' => 0, 'requested_on' => '02/09/2026 09:20 AM', 'status' => 'Attended', 'payment_status' => 'N/A', 'is_video' => false, 'is_meeting_active' => false],
+            ['id' => 7, 'appointment_no' => 'APT-150926-0011', 'patient_id' => 6, 'patient' => 'Patient Five', 'email' => 'patient.five.ch@example.com', 'pharmacy' => 'Champion Pharmacy - High Street', 'nhs_number' => '485 777 6621', 'dob' => '17/01/1994', 'service' => 'Weight Management Support', 'date' => '15/09/2026', 'time' => '02:30 PM', 'appointment_type' => 'Video Call', 'amount' => 20, 'requested_on' => '10/09/2026 06:45 PM', 'status' => 'Not Attended', 'payment_status' => 'Paid', 'is_video' => true, 'is_meeting_active' => false],
+            ['id' => 8, 'appointment_no' => 'APT-220926-0015', 'patient_id' => 1, 'patient' => 'Patient One', 'email' => 'patient.one.ch@example.com', 'pharmacy' => 'Champion Pharmacy - High Street', 'nhs_number' => '485 777 3456', 'dob' => '14/03/1991', 'service' => 'Blood Pressure Check', 'date' => '22/09/2026', 'time' => '11:15 AM', 'appointment_type' => 'In Pharmacy', 'amount' => 0, 'requested_on' => '18/09/2026 08:05 AM', 'status' => 'Attended', 'payment_status' => 'N/A', 'is_video' => false, 'is_meeting_active' => false],
+            ['id' => 9, 'appointment_no' => 'APT-240926-0019', 'patient_id' => 7, 'patient' => 'Patient Two', 'email' => 'patient.two.cr@example.com', 'pharmacy' => 'Champion Pharmacy - Riverside', 'nhs_number' => '485 777 5307', 'dob' => '30/10/1971', 'service' => 'Pharmacy First - Sore Throat', 'date' => '24/09/2026', 'time' => '04:00 PM', 'appointment_type' => 'In Pharmacy', 'amount' => 0, 'requested_on' => '24/09/2026 09:40 AM', 'status' => 'Attended', 'payment_status' => 'N/A', 'is_video' => false, 'is_meeting_active' => false],
         ];
 
         return array_map(function (array $a) {
@@ -853,9 +892,9 @@ class DemoData
     public static function staffBroadcasts(): array
     {
         return [
-            ['pharmacy_id' => 1, 'pharmacy' => 'Wellcare Pharmacy - High Street', 'message' => 'Our NHS flu vaccination clinic is now open. Book your free jab in the app today.', 'received_by' => 142, 'read_by' => 97, 'sent_at' => '20/09/2026 10:15 AM', 'filter' => ['age' => ['65-200', '55-65'], 'lastorder' => [], 'medicine' => []]],
-            ['pharmacy_id' => 1, 'pharmacy' => 'Wellcare Pharmacy - High Street', 'message' => 'Reminder: we are closed on the bank holiday Monday. Please order repeat medicines by Friday.', 'received_by' => 138, 'read_by' => 121, 'sent_at' => '25/08/2026 04:30 PM', 'filter' => ['age' => [], 'lastorder' => ['0-30', '30-60'], 'medicine' => []]],
-            ['pharmacy_id' => 2, 'pharmacy' => 'Wellcare Pharmacy - Riverside', 'message' => 'Your Metformin repeat can now be ordered straight from the app.', 'received_by' => 12, 'read_by' => 9, 'sent_at' => '02/08/2026 09:00 AM', 'filter' => ['age' => [], 'lastorder' => [], 'medicine' => ['Metformin 500mg Tablets']]],
+            ['pharmacy_id' => 1, 'pharmacy' => 'Champion Pharmacy - High Street', 'message' => 'Our NHS flu vaccination clinic is now open. Book your free jab in the app today.', 'received_by' => 142, 'read_by' => 97, 'sent_at' => '20/09/2026 10:15 AM', 'filter' => ['age' => ['65-200', '55-65'], 'lastorder' => [], 'medicine' => []]],
+            ['pharmacy_id' => 1, 'pharmacy' => 'Champion Pharmacy - High Street', 'message' => 'Reminder: we are closed on the bank holiday Monday. Please order repeat medicines by Friday.', 'received_by' => 138, 'read_by' => 121, 'sent_at' => '25/08/2026 04:30 PM', 'filter' => ['age' => [], 'lastorder' => ['0-30', '30-60'], 'medicine' => []]],
+            ['pharmacy_id' => 2, 'pharmacy' => 'Champion Pharmacy - Riverside', 'message' => 'Your Metformin repeat can now be ordered straight from the app.', 'received_by' => 12, 'read_by' => 9, 'sent_at' => '02/08/2026 09:00 AM', 'filter' => ['age' => [], 'lastorder' => [], 'medicine' => ['Metformin 500mg Tablets']]],
         ];
     }
 
@@ -867,20 +906,20 @@ class DemoData
     {
         return [
             [
-                'id' => 1, 'patient_id' => 1, 'name' => 'Emily Carter', 'nhs_number' => '485 777 3456', 'nhs_verified' => true, 'dob' => '14/03/1991', 'contact' => '07234 567890', 'email' => 'emily.carter@example.com', 'address' => '12 Bridge Street', 'postcode' => 'W8 5RF',
+                'id' => 1, 'patient_id' => 1, 'name' => 'Patient One', 'nhs_number' => '485 777 3456', 'nhs_verified' => true, 'dob' => '14/03/1991', 'contact' => '07234 567890', 'email' => 'patient.one.ch@example.com', 'address' => '12 Bridge Street', 'postcode' => 'W8 5RF',
                 'medicines' => [
                     ['id' => 1, 'medicine' => 'Metformin 500mg Tablets', 'quantity' => 56, 'is_nhs' => true, 'next_reminder' => '28/09/2026', 'repeat_type' => 'Every 28 days', 'history' => ['31/08/2026 - 10:12', '03/08/2026 - 09:47']],
                     ['id' => 2, 'medicine' => 'Ramipril 5mg Capsules', 'quantity' => 28, 'is_nhs' => true, 'next_reminder' => null, 'repeat_type' => null, 'history' => []],
                 ],
             ],
             [
-                'id' => 2, 'patient_id' => 6, 'name' => 'Priya Shah', 'nhs_number' => '485 777 6621', 'nhs_verified' => true, 'dob' => '17/01/1994', 'contact' => '07678 901234', 'email' => 'priya.shah@example.com', 'address' => '19 Earls Court Road', 'postcode' => 'W8 6EB',
+                'id' => 2, 'patient_id' => 6, 'name' => 'Patient Five', 'nhs_number' => '485 777 6621', 'nhs_verified' => true, 'dob' => '17/01/1994', 'contact' => '07678 901234', 'email' => 'patient.five.ch@example.com', 'address' => '19 Earls Court Road', 'postcode' => 'W8 6EB',
                 'medicines' => [
                     ['id' => 3, 'medicine' => 'Sertraline 50mg Tablets', 'quantity' => 28, 'is_nhs' => true, 'next_reminder' => '28/09/2026', 'repeat_type' => 'Every 28 days', 'history' => ['31/08/2026 - 16:20']],
                 ],
             ],
             [
-                'id' => 3, 'patient_id' => null, 'name' => 'Margaret Ellis', 'nhs_number' => '485 777 9012', 'nhs_verified' => false, 'dob' => '04/02/1946', 'contact' => '020 7946 0188', 'email' => null, 'address' => '6 Hornton Street', 'postcode' => 'W8 7NT',
+                'id' => 3, 'patient_id' => null, 'name' => 'Patient Ninety Seven', 'nhs_number' => '485 777 9012', 'nhs_verified' => false, 'dob' => '04/02/1946', 'contact' => '020 7946 0188', 'email' => null, 'address' => '6 Hornton Street', 'postcode' => 'W8 7NT',
                 'medicines' => [
                     ['id' => 4, 'medicine' => 'Levothyroxine 50mcg Tablets', 'quantity' => 56, 'is_nhs' => false, 'next_reminder' => '21/09/2026', 'repeat_type' => 'Every 56 days', 'history' => ['27/07/2026 - 11:05']],
                     ['id' => 5, 'medicine' => 'Omeprazole 20mg Capsules', 'quantity' => 28, 'is_nhs' => false, 'next_reminder' => '15/09/2026', 'repeat_type' => 'Custom', 'custom_days' => 30, 'history' => []],
@@ -894,7 +933,7 @@ class DemoData
     {
         return [
             [
-                'id' => 1, 'pharmacy_id' => 1, 'pharmacy' => 'Wellcare Pharmacy - High Street', 'patient' => 'Olivia Grant', 'contact' => '07567 890123', 'nhs' => '485 777 9988', 'dob' => '28/07/1979',
+                'id' => 1, 'pharmacy_id' => 1, 'pharmacy' => 'Champion Pharmacy - High Street', 'patient' => 'Patient Four', 'contact' => '07567 890123', 'nhs' => '485 777 9988', 'dob' => '28/07/1979',
                 'service' => 'Pharmacy First - Sore Throat', 'amount' => 0, 'datetime' => '18/09/2026 11:20 AM', 'status' => 'Appointment Booked',
                 'answers' => [
                     1 => [
@@ -907,7 +946,7 @@ class DemoData
                 ],
             ],
             [
-                'id' => 2, 'pharmacy_id' => 1, 'pharmacy' => 'Wellcare Pharmacy - High Street', 'patient' => 'Emily Carter', 'contact' => '07234 567890', 'nhs' => '485 777 3456', 'dob' => '14/03/1991',
+                'id' => 2, 'pharmacy_id' => 1, 'pharmacy' => 'Champion Pharmacy - High Street', 'patient' => 'Patient One', 'contact' => '07234 567890', 'nhs' => '485 777 3456', 'dob' => '14/03/1991',
                 'service' => 'Pharmacy First - Insect Bite', 'amount' => 0, 'datetime' => '22/09/2026 07:35 AM', 'status' => 'Complete',
                 'answers' => [
                     1 => [
@@ -919,7 +958,7 @@ class DemoData
                 ],
             ],
             [
-                'id' => 3, 'pharmacy_id' => 2, 'pharmacy' => 'Wellcare Pharmacy - Riverside', 'patient' => 'James Whitfield', 'contact' => '07345 678901', 'nhs' => null, 'dob' => '02/11/1985',
+                'id' => 3, 'pharmacy_id' => 2, 'pharmacy' => 'Champion Pharmacy - Riverside', 'patient' => 'Patient One', 'contact' => '07345 678901', 'nhs' => null, 'dob' => '02/11/1985',
                 'service' => 'Pharmacy First - Sinusitis', 'amount' => 0, 'datetime' => '24/09/2026 03:10 PM', 'status' => 'Incomplete',
                 'answers' => null,
             ],
@@ -953,8 +992,8 @@ class DemoData
     public static function pharmacyDirectory(): array
     {
         return [
-            ['id' => 1, 'name' => 'Wellcare Pharmacy - High Street', 'location' => '24 High Street, Kensington, London', 'postcode' => 'W8 4RT', 'phone' => '020 7946 0958'],
-            ['id' => 2, 'name' => 'Wellcare Pharmacy - Riverside', 'location' => '8 Wharf Lane, London', 'postcode' => 'SE1 9PQ', 'phone' => '020 7946 0412'],
+            ['id' => 1, 'name' => 'Champion Pharmacy - High Street', 'location' => '24 High Street, Kensington, London', 'postcode' => 'W8 4RT', 'phone' => '020 7946 0958'],
+            ['id' => 2, 'name' => 'Champion Pharmacy - Riverside', 'location' => '8 Wharf Lane, London', 'postcode' => 'SE1 9PQ', 'phone' => '020 7946 0412'],
             ['id' => 11, 'name' => 'Boots Pharmacy - Kensington High Street', 'location' => '127 Kensington High Street, London', 'postcode' => 'W8 5SF', 'phone' => '020 7937 0223'],
             ['id' => 12, 'name' => 'Lloyds Pharmacy - Earls Court Road', 'location' => '215 Earls Court Road, London', 'postcode' => 'SW5 9AN', 'phone' => '020 7373 2206'],
             ['id' => 13, 'name' => 'Superdrug Pharmacy - Notting Hill Gate', 'location' => '94 Notting Hill Gate, London', 'postcode' => 'W11 3HT', 'phone' => '020 7727 5891'],
@@ -964,7 +1003,7 @@ class DemoData
     public static function dependents(): array
     {
         return [
-            ['id' => 1, 'name' => 'Oliver Bennett', 'dob' => '02/06/2015', 'relation' => 'Son', 'verified_by' => 'Email'],
+            ['id' => 1, 'name' => 'Dependent One', 'dob' => '02/06/2015', 'relation' => 'Son', 'verified_by' => 'Email'],
         ];
     }
 

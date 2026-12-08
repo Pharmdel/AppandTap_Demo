@@ -2,7 +2,8 @@
 
 @php
     // admin/pharmacy-service/index.blade.php -> livewire/admin/pharmacy-service/index.blade.php
-    $services = $demo['staff_pharmacy_services'];
+    // Demo services plus any added or edited on the Add / Edit service pages.
+    $services = \App\Support\ServiceSetup::services();
     $th = 'font-semibold px-5 py-3 whitespace-nowrap border-b-0 text-center align-top leading-none';
     $toggle = "transition-all duration-100 ease-in-out shadow-sm border-slate-200 cursor-pointer focus:ring-4 focus:ring-offset-0 focus:ring-primary focus:ring-opacity-20 [&[type='radio']]:checked:bg-green [&[type='radio']]:checked:border-primary [&[type='radio']]:checked:border-opacity-10 [&[type='checkbox']]:checked:bg-green [&[type='checkbox']]:checked:border-primary [&[type='checkbox']]:checked:border-opacity-10 [&:disabled:not(:checked)]:bg-slate-100 [&:disabled:not(:checked)]:cursor-not-allowed [&:disabled:checked]:opacity-70 [&:disabled:checked]:cursor-not-allowed w-[38px] h-[24px] p-px rounded-full relative before:w-[20px] before:h-[20px] before:shadow-[1px_1px_3px_rgba(0,0,0,0.25)] before:transition-[margin-left] before:duration-200 before:ease-in-out before:absolute before:inset-y-0 before:my-auto before:rounded-full before:bg-white checked:bg-redclr checked:border-primary checked:bg-none before:checked:ml-[14px] before:checked:bg-white bg-redclr";
     $allPinned = collect($services)->every(fn ($s) => $s['pin_it']);
@@ -25,8 +26,7 @@
                                 <a role="tab" class="cursor-pointer block appearance-none text-white [&.active]:border-b-2 [&.active]:border-darkBlue [&.active]:text-white border-b-2 border-transparent [&.active]:font-medium w-full py-2 active" href="{{ route('pharmacy-portal.services') }}" aria-selected="true">Services</a>
                             </li>
                         </ul>
-                        {{-- pharmacy-service.create (not part of the demo) --}}
-                        <a href="javascript:void(0);"
+                        <a href="{{ route('pharmacy-portal.services.create') }}"
                             class="ml-auto bg-white text-lightBlue border-lightBlue transition duration-200 border shadow-sm inline-flex items-center justify-center py-2 px-3 rounded-md font-medium cursor-pointer whitespace-nowrap">
                             <i data-lucide="plus" class="stroke-1.5 mr-2 h-4 w-4"></i>
                             Add service
@@ -67,7 +67,7 @@
                                             <tr class="" data-service-row>
                                                 <td class="px-5 py-3 w-400">
                                                     <div class="flex gap-4">
-                                                        <a href="javascript:void(0)" class="underline hover:text-darkBlue font-bold">{{ $service['title'] }} @if ($service['is_ip_clinic'])<span class="text-danger">(IP Service)</span>@endif</a>
+                                                        <a href="{{ route('pharmacy-portal.services.edit', $service['id']) }}" class="underline hover:text-darkBlue font-bold">{{ $service['title'] }} @if ($service['is_ip_clinic'])<span class="text-danger">(IP Service)</span>@endif</a>
                                                         <p class="text-redclr text-sm font-bold">{{ $service['amount'] > 0 ? '£'.$service['amount'] : '' }}</p>
                                                     </div>
                                                     <div class="limitthreeline text-xs">{{ \Illuminate\Support\Str::limit($service['description'], 100) }}</div>
@@ -137,6 +137,10 @@
 
 @push('scripts')
 <script>
+    @if (session('status'))
+        Swal.fire({ title: @json(session('status')), icon: 'success', timer: 1800, showConfirmButton: false });
+    @endif
+
     // public/admin/js/custom.js: status_info() and delete_info().
     function toggleServiceStatus(link) {
         Swal.fire({

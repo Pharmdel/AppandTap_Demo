@@ -1,0 +1,144 @@
+/* The preview bar (Web / App / Patient / Website, plus the Pharmdel link).
+   Shared by the preview shell and the patient-facing website and booking
+   pages, so every rule is scoped to the bar and nothing leaks into the
+   pages' own Tailwind styles. */
+
+:root {
+    --preview-bar-h: 57px;
+    --brand-top: #0070D5;
+    --brand-bottom: #002B56;
+    /* Pharmdel's accent (its preview's switch), for the link across to it. */
+    --accent: #ff5a1f;
+    --accent-2: #ff7a3d;
+}
+
+.preview-bar {
+    position: relative;
+    z-index: 60;
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    height: var(--preview-bar-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #061426;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Right-hand link out to the Pharmdel preview; absolutely placed so the
+   mode switch stays centred. */
+.preview-link {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+    background: linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%);
+    box-shadow: 0 6px 18px -6px rgba(255, 90, 31, 0.7);
+    transition: filter 0.2s ease;
+}
+.preview-link:hover {
+    filter: brightness(1.12);
+}
+
+/* Narrow screens: no room for a centred switch, so the switch sits left
+   and the link right. */
+@media (max-width: 560px) {
+    .preview-bar {
+        justify-content: space-between;
+        padding: 0 10px;
+    }
+    .preview-link {
+        position: static;
+        transform: none;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
+/* Four tabs plus the Pharmdel link: the link tightens on small phones too
+   (the tabs' own narrow sizes follow the base .mode-btn rule below). */
+@media (max-width: 420px) {
+    .preview-link {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+}
+
+.mode-switch {
+    position: relative;
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 4px;
+}
+
+.mode-switch-indicator {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc((100% - 8px) / 4);
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--brand-top) 0%, var(--brand-bottom) 100%);
+    box-shadow: 0 6px 18px -6px rgba(0, 112, 213, 0.8);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mode-switch[data-index="1"] .mode-switch-indicator {
+    transform: translateX(100%);
+}
+.mode-switch[data-index="2"] .mode-switch-indicator {
+    transform: translateX(200%);
+}
+.mode-switch[data-index="3"] .mode-switch-indicator {
+    transform: translateX(300%);
+}
+
+.mode-btn {
+    box-sizing: border-box;
+    border: none;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+    line-height: 1.5;
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0;
+    text-align: center;
+    padding: 7px 30px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #9fb3c8;
+    transition: color 0.25s ease;
+}
+a.mode-btn {
+    text-decoration: none;
+}
+a.mode-btn:hover {
+    color: #fff;
+}
+.mode-btn.is-active {
+    color: #fff;
+}
+
+/* Narrow tab sizes sit after the base rule so they actually override it. */
+@media (max-width: 560px) {
+    .mode-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+@media (max-width: 420px) {
+    .mode-btn {
+        padding: 6px 5px;
+        font-size: 11px;
+    }
+}

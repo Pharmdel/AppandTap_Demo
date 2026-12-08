@@ -73,7 +73,7 @@
     <div class="grid gap-5 xl:grid-cols-3 sm:grid-cols-2">
         <div>
             <label class="text-sm font-semibold text-slate-600 block mb-1.5">Email address</label>
-            <input type="email" value="pharmacy@wellcare.example" disabled class="w-full border border-slate-200 rounded-md px-3 py-2.5 text-sm bg-slate-50">
+            <input type="email" value="pharmacy@champion.example" disabled class="w-full border border-slate-200 rounded-md px-3 py-2.5 text-sm bg-slate-50">
         </div>
     </div>
     <label class="flex items-center gap-2 mt-4 text-sm text-slate-600">

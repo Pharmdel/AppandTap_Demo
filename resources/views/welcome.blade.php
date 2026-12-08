@@ -14,13 +14,7 @@
         <link rel="stylesheet" href="{{ asset('css/shell.css') }}?v={{ @filemtime(public_path('css/shell.css')) ?: 1 }}">
     </head>
     <body>
-        <div class="preview-bar">
-            <div class="mode-switch" role="tablist" aria-label="View mode">
-                <span class="mode-switch-indicator" aria-hidden="true"></span>
-                <button type="button" class="mode-btn is-active" data-mode="web" role="tab" aria-selected="true">Web</button>
-                <button type="button" class="mode-btn" data-mode="app" role="tab" aria-selected="false">App</button>
-            </div>
-        </div>
+        @include('partials.preview-bar')
 
         <section class="mode-panel is-active" data-panel="web">
             <iframe class="web-frame" src="{{ route('pharmacy-portal.dashboard') }}" title="AppAndTap portal"></iframe>
@@ -38,6 +32,12 @@
                     <img class="phone-shell" src="{{ asset('images/iphone-15-pro.png') }}" alt="iPhone 15 Pro">
                 </div>
             </div>
+        </section>
+
+        {{-- PharmIntel, the website-growth dashboard. Loaded only when the
+             tab is first opened (data-src), so the preview stays quick. --}}
+        <section class="mode-panel" data-panel="website">
+            <iframe class="web-frame website-frame" data-src="{{ route('pharmintel.seo-health') }}" title="PharmdelIntel website dashboard"></iframe>
         </section>
 
         <script src="{{ asset('js/shell.js') }}?v={{ @filemtime(public_path('js/shell.js')) ?: 1 }}" defer></script>

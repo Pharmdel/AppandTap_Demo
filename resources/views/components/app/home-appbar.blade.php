@@ -10,7 +10,7 @@
 <div class="h-[70px] shrink-0 bg-primaryColor flex items-center justify-between pl-4 pr-5 shadow-[0_1px_0_#0069c8]">
     <div>
         <p class="text-[12px] font-medium leading-[1.3] text-[#7BAF9E] uppercase" data-greeting>{{ $greeting }}</p>
-        <p class="mt-[2px] font-DMSerif text-[22px] font-bold leading-[1.3] text-white">Hello, {{ $patient['first_name'] }}</p>
+        <p class="mt-[2px] font-DMSerif text-[22px] font-bold leading-[1.3] text-white">Hello, {{ $patient['first_name'] }} {{ $patient['last_name'] }}</p>
     </div>
     <a href="{{ route('app.chat') }}" class="relative w-10 h-10 flex items-center justify-center">
         <span class="w-[30px] h-[30px] bg-secondaryColor [mask:url('/assets/app/images/chat.svg')_center/contain_no-repeat] [-webkit-mask:url('/assets/app/images/chat.svg')_center/contain_no-repeat]"></span>

@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="{{ asset('admin/css/patient.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/dataTables.tailwindcss.css') }}">
     <link rel="stylesheet" href="{{ asset('css/pharmacy-portal.css') }}?v={{ @filemtime(public_path('css/pharmacy-portal.css')) ?: 1 }}">
+    @stack('styles')
     @if ($isWhiteLabel)
         @include('pharmacy.partials.white-label')
     @endif
@@ -41,7 +42,7 @@
             <!-- BEGIN: Side Menu -->
             <nav class="side-nav no-scroll px-5 -mt-4 hidden w-[100px] overflow-x-hidden pb-16 pt-24-- md:block xl:w-[260px] wdsm leftpart {{ $bgGradient }} !z-[99]"
                 style="background: {{ $colorCode }};">
-                <x-pharmacy.sidebar :active-tab="$activeTab ?? null" :portal="$portal" :logo="$logo" />
+                <x-pharmacy.sidebar :active-tab="$activeTab ?? null" :portal="$portal" :logo="$logo" :ip-pharmacy="$isIpPharmacy ?? false" />
             </nav>
             <!-- END: Side Menu -->
             <div
